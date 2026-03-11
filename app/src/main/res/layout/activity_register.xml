@@ -1,6 +1,90 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#FAFAF2">
+
+    <TextView
+        android:id="@+id/textLogo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="[Insert Logo]"
+        android:textColor="#b5b5b5"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="90dp"/>
+
+    <TextView
+        android:id="@+id/welcomeText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Register!"
+        android:textColor="#3EE594"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:layout_marginLeft="41dp"
+        android:layout_below="@+id/textLogo"
+        android:layout_marginTop="90dp"/>
+
+    <EditText
+        android:id="@+id/enterEmail"
+        android:layout_width="325dp"
+        android:layout_height="45dp"
+        android:hint="Enter your email"
+        android:textColorHint="#80A0A0A0"
+        android:layout_centerHorizontal="true"
+        android:inputType="textEmailAddress"
+        android:padding="12dp"
+        android:background="@drawable/edittext_outline"
+        android:layout_marginBottom="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_below="@+id/welcomeText"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"/>
+
+    <EditText
+        android:id="@+id/enterPassword"
+        android:layout_width="325dp"
+        android:layout_height="45dp"
+        android:hint="Enter your password"
+        android:textColorHint="#80A0A0A0"
+        android:layout_centerHorizontal="true"
+        android:inputType="textPassword"
+        android:padding="12dp"
+        android:background="@drawable/edittext_outline"
+        android:layout_marginBottom="16dp"
+        android:layout_below="@+id/enterEmail"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"/>
+
+    <Button
+        android:id="@+id/btnLogin"
+        android:layout_width="325dp"
+        android:layout_height="45dp"
+        android:layout_below="@+id/enterPassword"
+        android:layout_marginTop="49dp"
+        android:background="@drawable/gradient_button"
+        android:text="Register"
+        android:layout_centerHorizontal="true"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnRegister"
+        android:layout_width="325dp"
+        android:layout_height="45dp"
+        android:text="Sign in"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:layout_marginTop="15dp"
+        android:layout_below="@+id/btnLogin"
+        android:background="@drawable/outline_gradient_button"
+        android:textColor="#3EE594"/>
 
 </RelativeLayout>
