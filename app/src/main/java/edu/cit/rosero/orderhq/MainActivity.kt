@@ -15,11 +15,11 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        val btnLogin = findViewById<Button>(R.id.btnLogin)
+        val btnLogin = findViewById<Button>(R.id.btnSignin)
         val btnRegister = findViewById<Button>(R.id.btnRegister)
 
         btnLogin.setOnClickListener {
-            Toast.makeText(this, "Hello Login", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Sign in to your account!", Toast.LENGTH_LONG).show()
             val Intent = Intent(this, LoginActivity::class.java)
             startActivity(Intent)
         }
