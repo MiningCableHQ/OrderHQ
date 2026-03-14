@@ -23,5 +23,11 @@ class MainActivity : AppCompatActivity() {
             val Intent = Intent(this, LoginActivity::class.java)
             startActivity(Intent)
         }
+
+        btnRegister.setOnClickListener {
+            Toast.makeText(this, "Register an account!", Toast.LENGTH_LONG).show()
+            val Intent = Intent(this, RegisterActivity::class.java)
+            startActivity(Intent)
+        }
     }
 }
