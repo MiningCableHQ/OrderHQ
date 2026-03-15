@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
 import android.view.View
+import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.Toast
@@ -21,8 +22,11 @@ class LoginActivity : Activity(){
         setContentView(R.layout.activity_login)
 
         val btnBack = findViewById<ImageButton>(R.id.btnBack)
+        val enterEmail = findViewById<EditText>(R.id.enterEmail)
         val enterPassword = findViewById<EditText>(R.id.enterPassword)
         val btnShowPassword = findViewById<ImageButton>(R.id.btnShowPassword)
+        val btnLogin = findViewById<Button>(R.id.btnLogin)
+        val btnRegister = findViewById<Button>(R.id.btnRegister)
 
 
         btnBack.setOnClickListener {
@@ -38,7 +42,26 @@ class LoginActivity : Activity(){
             togglePasswordVisibility(enterPassword, btnShowPassword)
         }
 
+        btnLogin.setOnClickListener {
+            validateAndLogin(enterEmail, enterPassword)
+        }
 
+        btnRegister.setOnClickListener {
+            Toast.makeText(this, "Register an account!", Toast.LENGTH_LONG).show()
+            val Intent = Intent(this, RegisterActivity::class.java)
+            startActivity(Intent)
+        }
+
+        enterEmail.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                resetFieldError(enterEmail)
+            }
+        }
+        enterPassword.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                resetFieldError(enterPassword)
+            }
+        }
     }
 
     private fun togglePasswordVisibility(editText: EditText, button: ImageButton){
@@ -53,5 +76,61 @@ class LoginActivity : Activity(){
         }
 
         editText.setSelection(editText.text.length)
+    }
+
+    private fun validateAndLogin(emailField: EditText, passwordField: EditText) {
+        val email = emailField.text.toString().trim()
+        val password = passwordField.text.toString().trim()
+
+        var isValid = true
+
+        // Validate email
+        if (email.isEmpty()) {
+            setFieldError(emailField, "Email address is required")
+            isValid = false
+        } else if (!isValidEmail(email)) {
+            setFieldError(emailField, "Invalid email address")
+            isValid = false
+        } else {
+            resetFieldError(emailField)
+        }
+
+        // Validate password
+        if (password.isEmpty()) {
+            setFieldError(passwordField, "Password is required")
+            isValid = false
+        } else {
+            resetFieldError(passwordField)
+        }
+
+        // If all validations pass, proceed with login
+        if (isValid) {
+            performLogin(email, password)
+        }
+    }
+
+    private fun setFieldError(editText: EditText, errorMessage: String) {
+        editText.error = errorMessage
+        editText.setBackgroundResource(R.drawable.edittext_outline_error)
+    }
+
+    private fun resetFieldError(editText: EditText) {
+        editText.error = null
+        editText.setBackgroundResource(R.drawable.edittext_outline)
+    }
+
+    private fun isValidEmail(email: String): Boolean {
+        return android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()
+    }
+
+    private fun performLogin(email: String, password: String) {
+        // Here you would typically authenticate with a backend
+        // For now, just show a success message
+        Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
+
+        // Navigate to main activity or dashboard
+        // val intent = Intent(this, MainActivity::class.java)
+        // startActivity(intent)
+        // finish()
     }
 }
