@@ -21,6 +21,8 @@ class LoginActivity : Activity(){
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
+        val ohqDB = DatabaseHelper(this)
+
         val btnBack = findViewById<ImageButton>(R.id.btnBack)
         val enterEmail = findViewById<EditText>(R.id.enterEmail)
         val enterPassword = findViewById<EditText>(R.id.enterPassword)
@@ -43,7 +45,7 @@ class LoginActivity : Activity(){
         }
 
         btnLogin.setOnClickListener {
-            validateAndLogin(enterEmail, enterPassword)
+            validateAndLogin(enterEmail, enterPassword, ohqDB)
         }
 
         btnRegister.setOnClickListener {
@@ -78,7 +80,7 @@ class LoginActivity : Activity(){
         editText.setSelection(editText.text.length)
     }
 
-    private fun validateAndLogin(emailField: EditText, passwordField: EditText) {
+    private fun validateAndLogin(emailField: EditText, passwordField: EditText, db: DatabaseHelper) {
         val email = emailField.text.toString().trim()
         val password = passwordField.text.toString().trim()
 
@@ -99,14 +101,16 @@ class LoginActivity : Activity(){
         if (password.isEmpty()) {
             setFieldError(passwordField, "Password is required")
             isValid = false
+        } else if(!validatePassword(email, password, db)){
+            setFieldError(emailField, "Incorrect email or password")
+            setFieldError(passwordField, "Incorrect email or password")
+            Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show()
         } else {
             resetFieldError(passwordField)
         }
 
         // If all validations pass, proceed with login
-        if (isValid) {
-            performLogin(email, password)
-        }
+        if (isValid)  performLogin()
     }
 
     private fun setFieldError(editText: EditText, errorMessage: String) {
@@ -123,14 +127,11 @@ class LoginActivity : Activity(){
         return android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()
     }
 
-    private fun performLogin(email: String, password: String) {
-        // Here you would typically authenticate with a backend
-        // For now, just show a success message
-        Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
+    private fun validatePassword(email : String, password : String, db : DatabaseHelper): Boolean{
+        return db.validateEmailAndPassword(email, password)
+    }
 
-        // Navigate to main activity or dashboard
-        // val intent = Intent(this, MainActivity::class.java)
-        // startActivity(intent)
-        // finish()
+    private fun performLogin() {
+        Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
     }
 }

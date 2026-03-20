@@ -20,6 +20,8 @@ class RegisterActivity : Activity(){
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
 
+        val ohqDB = DatabaseHelper(this)
+
         val btnBack = findViewById<ImageButton>(R.id.btnBack)
         val btnShowPassword = findViewById<ImageButton>(R.id.btnShowPassword)
         val btnRegister = findViewById<Button>(R.id.btnRegister)
@@ -47,12 +49,12 @@ class RegisterActivity : Activity(){
             var isValid = true
 
             if(!isValidName(enterFirstName, enterLastName)) isValid = false
-            if(!isValidEmail(enterEmailAddress)) isValid = false
+            if(!isValidEmail(enterEmailAddress, ohqDB)) isValid = false
             if(!isValidMobileNumber(enterMobileNumber)) isValid = false
             if(!isValidBusinessName(enterBusinessName)) isValid = false
             if(!isValidPassword(enterPassword)) isValid = false
 
-            if(isValid) performRegister()
+            if(isValid) performRegister(enterFirstName, enterLastName, enterEmailAddress, enterMobileNumber, enterBusinessName, enterPassword, ohqDB)
         }
         btnSignin.setOnClickListener {
             val Intent = Intent(this, LoginActivity::class.java)
@@ -80,8 +82,22 @@ class RegisterActivity : Activity(){
 
         editText.setSelection(editText.text.length)
     }
-    private fun performRegister(){
-        Toast.makeText(this, "Register successful!", Toast.LENGTH_SHORT).show()
+    private fun performRegister(enterFirstName: EditText, enterSecondName : EditText, enterEmailAddress : EditText, enterMobileNumber : EditText, enterBusinessName : EditText, enterPassword : EditText, db : DatabaseHelper){
+        val firstName = enterFirstName.text.toString().trim()
+        val secondName = enterSecondName.text.toString().trim()
+        val emailAddress = enterEmailAddress.text.toString().trim()
+        val mobileNumber = enterMobileNumber.text.toString().trim()
+        val businessName = enterBusinessName.text.toString().trim()
+        val password = enterPassword.text.toString().trim()
+
+        val isInserted : Boolean = db.insertData(firstName, secondName, emailAddress, mobileNumber, businessName, password)
+
+        if(isInserted){
+            Toast.makeText(this, "Register successful!", Toast.LENGTH_SHORT).show()
+        }else{
+            Toast.makeText(this, "Failed to register.", Toast.LENGTH_SHORT).show()
+        }
+
     }
 
 
@@ -102,7 +118,7 @@ class RegisterActivity : Activity(){
 
         return isValid
     }
-    private fun isValidEmail(emailAddressField:EditText) : Boolean{
+    private fun isValidEmail(emailAddressField:EditText, db : DatabaseHelper) : Boolean{
         var isValid = true
         val emailAddress = emailAddressField.text.toString().trim()
 
@@ -111,6 +127,10 @@ class RegisterActivity : Activity(){
             isValid = false
         }else if(!isValidEmailFormat(emailAddress)){
             setFieldError(emailAddressField, "Invalid email address")
+            isValid = false
+        }else if(db.emailExists(emailAddress)){
+            setFieldError(emailAddressField, "Email already exists")
+            Toast.makeText(this, "Email already exists", Toast.LENGTH_SHORT).show()
             isValid = false
         }else resetFieldError(emailAddressField)
 
