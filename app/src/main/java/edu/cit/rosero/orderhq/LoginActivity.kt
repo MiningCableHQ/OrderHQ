@@ -7,7 +7,6 @@ import android.graphics.Typeface
 import android.os.Bundle
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
-import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
@@ -105,12 +104,13 @@ class LoginActivity : Activity(){
             setFieldError(emailField, "Incorrect email or password")
             setFieldError(passwordField, "Incorrect email or password")
             Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show()
+            isValid = false
         } else {
             resetFieldError(passwordField)
         }
 
         // If all validations pass, proceed with login
-        if (isValid)  performLogin()
+        if (isValid) performLogin()
     }
 
     private fun setFieldError(editText: EditText, errorMessage: String) {
@@ -133,5 +133,7 @@ class LoginActivity : Activity(){
 
     private fun performLogin() {
         Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
+        val Intent = Intent(this, NavigationActivity::class.java)
+        startActivity(Intent)
     }
 }
