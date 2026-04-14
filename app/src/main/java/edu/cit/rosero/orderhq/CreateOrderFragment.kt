@@ -1,59 +1,74 @@
 package edu.cit.rosero.orderhq
 
+import android.app.DatePickerDialog
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import java.util.Calendar
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [CreateOrderFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class CreateOrderFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.fragment_create_order, container, false)
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment CreateOrderFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            CreateOrderFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val etOrderName = view.findViewById<EditText>(R.id.etOrderName)
+        val etClientName = view.findViewById<EditText>(R.id.etClientName)
+        val etDateOrdered = view.findViewById<EditText>(R.id.etDateOrdered)
+        val etDateDeliver = view.findViewById<EditText>(R.id.etDateDeliver)
+        val etAmount = view.findViewById<EditText>(R.id.etAmount)
+        val etNote = view.findViewById<EditText>(R.id.etNote)
+        val btnSave = view.findViewById<Button>(R.id.btnSave)
+        val btnClear = view.findViewById<Button>(R.id.btnClear)
+
+        etDateOrdered.setOnClickListener { showDatePicker(etDateOrdered) }
+        etDateDeliver.setOnClickListener { showDatePicker(etDateDeliver) }
+
+        btnClear.setOnClickListener {
+            etOrderName.text.clear(); etClientName.text.clear()
+            etDateOrdered.text.clear(); etDateDeliver.text.clear()
+            etAmount.text.clear(); etNote.text.clear()
+        }
+
+        btnSave.setOnClickListener {
+            val orderName = etOrderName.text.toString().trim()
+            val clientName = etClientName.text.toString().trim()
+            val dateOrdered = etDateOrdered.text.toString().trim()
+            val dateDeliver = etDateDeliver.text.toString().trim()
+            val amountStr = etAmount.text.toString().trim()
+            val note = etNote.text.toString().trim()
+
+            if (orderName.isEmpty() || clientName.isEmpty() || dateOrdered.isEmpty()
+                || dateDeliver.isEmpty() || amountStr.isEmpty()) {
+                Toast.makeText(requireContext(), "Please fill all required fields", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             }
+
+            val amount = amountStr.toDoubleOrNull() ?: 0.0
+            val db = DatabaseHelper(requireContext())
+            val success = db.insertOrder(orderName, clientName, dateOrdered, dateDeliver, amount, note, "Pending")
+
+            if (success) {
+                Toast.makeText(requireContext(), "Order saved!", Toast.LENGTH_SHORT).show()
+                btnClear.performClick()
+            } else {
+                Toast.makeText(requireContext(), "Failed to save order", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun showDatePicker(field: EditText) {
+        val cal = Calendar.getInstance()
+        DatePickerDialog(requireContext(), { _, y, m, d ->
+            field.setText("${m + 1}/$d/$y")
+        }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
     }
 }

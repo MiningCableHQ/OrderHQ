@@ -94,8 +94,9 @@ class RegisterActivity : Activity(){
 
         if(isInserted){
             Toast.makeText(this, "Register successful!", Toast.LENGTH_SHORT).show()
-        }else{
-            Toast.makeText(this, "Failed to register.", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+            finish()
         }
 
     }

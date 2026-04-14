@@ -5,11 +5,20 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 class MainActivity : AppCompatActivity() {
+
+    private val loginLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            finish() // Landing page closes only after successful login
+        }
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -21,7 +30,7 @@ class MainActivity : AppCompatActivity() {
         btnLogin.setOnClickListener {
             Toast.makeText(this, "Sign in to your account!", Toast.LENGTH_LONG).show()
             val Intent = Intent(this, LoginActivity::class.java)
-            startActivity(Intent)
+            loginLauncher.launch(Intent)
         }
 
         btnRegister.setOnClickListener {

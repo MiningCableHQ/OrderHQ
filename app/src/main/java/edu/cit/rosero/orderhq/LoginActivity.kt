@@ -110,7 +110,7 @@ class LoginActivity : Activity(){
         }
 
         // If all validations pass, proceed with login
-        if (isValid) performLogin()
+        if (isValid) performLogin(email)
     }
 
     private fun setFieldError(editText: EditText, errorMessage: String) {
@@ -131,9 +131,23 @@ class LoginActivity : Activity(){
         return db.validateEmailAndPassword(email, password)
     }
 
-    private fun performLogin() {
+    private fun performLogin(email: String) {
+        val db = DatabaseHelper(this)
+        val cursor = db.getUserByEmail(email)
+        var firstName = ""
+        var businessName = ""
+        if (cursor != null && cursor.moveToFirst()) {
+            firstName = cursor.getString(cursor.getColumnIndexOrThrow("FIRST_NAME"))
+            businessName = cursor.getString(cursor.getColumnIndexOrThrow("BUSINESS_NAME"))
+            cursor.close()
+        }
         Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
-        val Intent = Intent(this, NavigationActivity::class.java)
-        startActivity(Intent)
+        val intent = Intent(this, NavigationActivity::class.java)
+        intent.putExtra("FIRST_NAME", firstName)
+        intent.putExtra("BUSINESS_NAME", businessName)
+        intent.putExtra("EMAIL", email)
+        startActivity(intent)
+        setResult(RESULT_OK)
+        finish()
     }
 }

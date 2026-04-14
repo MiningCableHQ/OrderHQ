@@ -1,26 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAFAF2"
-    tools:context=".OrdersFragment">
+    android:orientation="vertical"
+    android:background="#FAFAF2">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="110dp"
-        android:background="#FFFF">
+        android:layout_height="80dp"
+        android:background="#FFFFFF"
+        android:paddingTop="30dp"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
 
         <TextView
-            android:layout_marginLeft="40dp"
-            android:layout_marginTop="50dp"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:text="Orders"
             android:textColor="#3EE594"
-            android:textSize="30sp"
+            android:textSize="28sp"
             android:textStyle="bold"/>
 
+        <ImageButton
+            android:id="@+id/btnNotification"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:scaleType="fitCenter"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ic_notification"
+            android:tint="#3EE594"/>
     </LinearLayout>
 
-</FrameLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="8dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Filter ▼"
+            android:textSize="12sp"
+            android:background="@android:color/transparent"
+            android:textColor="#333333"/>
+
+        <Button android:id="@+id/btnSort"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sort ▼"
+            android:textSize="12sp"
+            android:background="@android:color/transparent"
+            android:textColor="#333333"/>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvOrders"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingBottom="16dp"/>
+
+</LinearLayout>

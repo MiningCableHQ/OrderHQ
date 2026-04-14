@@ -6,6 +6,8 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
+import java.util.ArrayList;
+import java.util.List;
 
 import androidx.annotation.Nullable;
 
@@ -26,19 +28,24 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL("create table " + TABLE_NAME +" (" +
-                "ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                "FIRST_NAME TEXT, " +
-                "LAST_NAME TEXT, " +
-                "EMAIL_ADDRESS TEXT, " +
-                "MOBILE_NUMBER TEXT, " +
-                "BUSINESS_NAME TEXT, " +
-                "PASSWORD TEXT)");
+        db.execSQL("create table " + TABLE_NAME + " (" +
+                "USER_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "FIRST_NAME TEXT, LAST_NAME TEXT, " +
+                "EMAIL_ADDRESS TEXT, MOBILE_NUMBER TEXT, " +
+                "BUSINESS_NAME TEXT, PASSWORD TEXT)");
+
+        db.execSQL("create table orders_table (" +
+                "ORDER_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "ORDER_NAME TEXT, CLIENT_NAME TEXT, " +
+                "DATE_ORDERED TEXT, DATE_TO_DELIVER TEXT, " +
+                "AMOUNT REAL, NOTE TEXT, STATUS TEXT)");
     }
+
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS "+TABLE_NAME);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_NAME);
+        db.execSQL("DROP TABLE IF EXISTS orders_table");
         onCreate(db);
     }
 
@@ -107,4 +114,77 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             }
         }
     }
+    public Cursor getUserByEmail(String email) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery("SELECT * FROM " + TABLE_NAME + " WHERE " + COL_4 + " = ?", new String[]{email});
+    }
+
+    public boolean insertOrder(String orderName, String clientName, String dateOrdered,
+                               String dateToDeliver, double amount, String note, String status) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("ORDER_NAME", orderName);
+        cv.put("CLIENT_NAME", clientName);
+        cv.put("DATE_ORDERED", dateOrdered);
+        cv.put("DATE_TO_DELIVER", dateToDeliver);
+        cv.put("AMOUNT", amount);
+        cv.put("NOTE", note);
+        cv.put("STATUS", status);
+        long result = db.insert("orders_table", null, cv);
+        return result != -1;
+    }
+
+    public List<Order> getOrdersByStatus(String... statuses) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        List<Order> orders = new ArrayList<>();
+        StringBuilder placeholders = new StringBuilder();
+        for (int i = 0; i < statuses.length; i++) {
+            placeholders.append(i == 0 ? "?" : ",?");
+        }
+        Cursor cursor = db.rawQuery(
+                "SELECT * FROM orders_table WHERE STATUS IN (" + placeholders + ") ORDER BY ID DESC",
+                statuses
+        );
+        if (cursor.moveToFirst()) {
+            do {
+                orders.add(new Order(
+                        cursor.getInt(0),
+                        cursor.getString(1), cursor.getString(2),
+                        cursor.getString(3), cursor.getString(4),
+                        cursor.getDouble(5), cursor.getString(6),
+                        cursor.getString(7)
+                ));
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return orders;
+    }
+
+    public List<Order> getAllOrders() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        List<Order> orders = new ArrayList<>();
+        Cursor cursor = db.rawQuery("SELECT * FROM orders_table ORDER BY ID DESC", null);
+        if (cursor.moveToFirst()) {
+            do {
+                orders.add(new Order(
+                        cursor.getInt(0),
+                        cursor.getString(1), cursor.getString(2),
+                        cursor.getString(3), cursor.getString(4),
+                        cursor.getDouble(5), cursor.getString(6),
+                        cursor.getString(7)
+                ));
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return orders;
+    }
+
+    public boolean updateOrderStatus(int id, String newStatus) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("STATUS", newStatus);
+        int rows = db.update("orders_table", cv, "ID = ?", new String[]{String.valueOf(id)});
+        return rows > 0;
+    }
+
 }

@@ -1,26 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAFAF2"
-    tools:context=".CreateOrderFragment">
+    android:orientation="vertical"
+    android:background="#FAFAF2">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="110dp"
-        android:background="#FFFF">
-
+        android:layout_height="80dp"
+        android:background="#FFFFFF"
+        android:paddingTop="30dp"
+        android:paddingLeft="20dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
         <TextView
-            android:layout_marginLeft="40dp"
-            android:layout_marginTop="50dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Create Order"
             android:textColor="#3EE594"
-            android:textSize="30sp"
+            android:textSize="28sp"
             android:textStyle="bold"/>
-
     </LinearLayout>
 
-</FrameLayout>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView android:text="Order Name" android:textStyle="bold"
+                android:textSize="15sp" android:textColor="#333333"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"/>
+            <EditText android:id="@+id/etOrderName"
+                android:layout_width="match_parent" android:layout_height="45dp"
+                android:hint="Order Name" android:textColorHint="#80A0A0A0"
+                android:background="@drawable/edittext_outline"
+                android:paddingStart="16dp" android:paddingEnd="16dp"
+                android:layout_marginBottom="14dp"/>
+
+            <TextView android:text="Client Name" android:textStyle="bold"
+                android:textSize="15sp" android:textColor="#333333"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"/>
+            <EditText android:id="@+id/etClientName"
+                android:layout_width="match_parent" android:layout_height="45dp"
+                android:hint="Client Name" android:textColorHint="#80A0A0A0"
+                android:background="@drawable/edittext_outline"
+                android:paddingStart="16dp" android:paddingEnd="16dp"
+                android:layout_marginBottom="14dp"/>
+
+            <TextView android:text="Date Ordered" android:textStyle="bold"
+                android:textSize="15sp" android:textColor="#333333"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"/>
+            <EditText android:id="@+id/etDateOrdered"
+                android:layout_width="match_parent" android:layout_height="45dp"
+                android:hint="Date Ordered" android:textColorHint="#80A0A0A0"
+                android:background="@drawable/edittext_outline"
+                android:paddingStart="16dp" android:paddingEnd="16dp"
+                android:layout_marginBottom="14dp"
+                android:focusable="false" android:clickable="true"/>
+
+            <TextView android:text="Date To Be Delivered" android:textStyle="bold"
+                android:textSize="15sp" android:textColor="#333333"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"/>
+            <EditText android:id="@+id/etDateDeliver"
+                android:layout_width="match_parent" android:layout_height="45dp"
+                android:hint="Date To Be Delivered" android:textColorHint="#80A0A0A0"
+                android:background="@drawable/edittext_outline"
+                android:paddingStart="16dp" android:paddingEnd="16dp"
+                android:layout_marginBottom="14dp"
+                android:focusable="false" android:clickable="true"/>
+
+            <TextView android:text="Amount" android:textStyle="bold"
+                android:textSize="15sp" android:textColor="#333333"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"/>
+            <EditText android:id="@+id/etAmount"
+                android:layout_width="match_parent" android:layout_height="45dp"
+                android:hint="Amount" android:textColorHint="#80A0A0A0"
+                android:inputType="numberDecimal"
+                android:background="@drawable/edittext_outline"
+                android:paddingStart="16dp" android:paddingEnd="16dp"
+                android:layout_marginBottom="14dp"/>
+
+            <TextView android:text="Note (Optional)" android:textStyle="bold"
+                android:textSize="15sp" android:textColor="#333333"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"/>
+            <EditText android:id="@+id/etNote"
+                android:layout_width="match_parent" android:layout_height="100dp"
+                android:hint="Optional" android:textColorHint="#80A0A0A0"
+                android:background="@drawable/edittext_outline"
+                android:paddingStart="16dp" android:paddingEnd="16dp"
+                android:gravity="top"
+                android:layout_marginBottom="24dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <Button android:id="@+id/btnClear"
+                    android:layout_width="140dp" android:layout_height="45dp"
+                    android:text="Clear"
+                    android:background="@drawable/outline_gradient_button"
+                    android:textColor="#3EE594"
+                    android:textStyle="bold"
+                    android:layout_marginEnd="16dp"/>
+
+                <Button android:id="@+id/btnSave"
+                    android:layout_width="140dp" android:layout_height="45dp"
+                    android:text="Save"
+                    android:background="@drawable/gradient_button"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

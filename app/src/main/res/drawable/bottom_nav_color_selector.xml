@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Selected state - Green color when active -->
+    <!-- Selected icon -->
     <item android:color="#3EE594" android:state_checked="true" />
-    <!-- Unselected state - Gray color when inactive -->
+    <!-- Unselected icon -->
     <item android:color="#454545" android:state_checked="false" />
-    <!-- Default state (fallback) -->
+    <!-- Default state -->
     <item android:color="#808080" />
 </selector>
