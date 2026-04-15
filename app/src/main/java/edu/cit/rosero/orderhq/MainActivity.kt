@@ -21,6 +21,18 @@ class MainActivity : AppCompatActivity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val prefs = PreferencesManager.getInstance(this)
+        if (prefs.isLoggedIn()) {
+            val intent = Intent(this, NavigationActivity::class.java)
+            intent.putExtra("FIRST_NAME",    prefs.getFirstName())
+            intent.putExtra("BUSINESS_NAME", prefs.getBusinessName())
+            intent.putExtra("EMAIL",         prefs.getEmail())
+            startActivity(intent)
+            finish()
+            return
+        }
+
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 

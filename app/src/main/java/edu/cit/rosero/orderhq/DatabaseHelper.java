@@ -28,12 +28,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
+        //CURRENTLY NOT IN USED (USING SHAREDPREFERENCES AT THE MOMENT)
         db.execSQL("create table " + TABLE_NAME + " (" +
                 "USER_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "FIRST_NAME TEXT, LAST_NAME TEXT, " +
                 "EMAIL_ADDRESS TEXT, MOBILE_NUMBER TEXT, " +
                 "BUSINESS_NAME TEXT, PASSWORD TEXT)");
 
+        //USED FOR ORDERS
         db.execSQL("create table orders_table (" +
                 "ORDER_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "ORDER_NAME TEXT, CLIENT_NAME TEXT, " +

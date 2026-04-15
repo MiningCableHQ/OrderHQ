@@ -16,6 +16,8 @@ class LoginActivity : Activity(){
 
     private var isPasswordVisible = false
 
+    val prefs = PreferencesManager.getInstance(this)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
@@ -100,7 +102,7 @@ class LoginActivity : Activity(){
         if (password.isEmpty()) {
             setFieldError(passwordField, "Password is required")
             isValid = false
-        } else if(!validatePassword(email, password, db)){
+        } else if(!validatePassword(email, password, prefs)){
             setFieldError(emailField, "Incorrect email or password")
             setFieldError(passwordField, "Incorrect email or password")
             Toast.makeText(this, "Incorrect email or password", Toast.LENGTH_SHORT).show()
@@ -127,25 +129,25 @@ class LoginActivity : Activity(){
         return android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()
     }
 
-    private fun validatePassword(email : String, password : String, db : DatabaseHelper): Boolean{
-        return db.validateEmailAndPassword(email, password)
+    private fun validatePassword(email: String, password: String, prefs: PreferencesManager): Boolean {
+        return prefs.validateCredentials(email, password)
     }
 
     private fun performLogin(email: String) {
-        val db = DatabaseHelper(this)
-        val cursor = db.getUserByEmail(email)
-        var firstName = ""
-        var businessName = ""
-        if (cursor != null && cursor.moveToFirst()) {
-            firstName = cursor.getString(cursor.getColumnIndexOrThrow("FIRST_NAME"))
-            businessName = cursor.getString(cursor.getColumnIndexOrThrow("BUSINESS_NAME"))
-            cursor.close()
-        }
+        val prefs = PreferencesManager.getInstance(this)
+
+        // RETRIEVE — read user profile fields from SharedPreferences
+        val firstName    = prefs.getFirstName()
+        val businessName = prefs.getBusinessName()
+
+        // SAVE — record active login session
+        prefs.saveLoginSession(email)
+
         Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
         val intent = Intent(this, NavigationActivity::class.java)
-        intent.putExtra("FIRST_NAME", firstName)
+        intent.putExtra("FIRST_NAME",    firstName)
         intent.putExtra("BUSINESS_NAME", businessName)
-        intent.putExtra("EMAIL", email)
+        intent.putExtra("EMAIL",         email)
         startActivity(intent)
         setResult(RESULT_OK)
         finish()

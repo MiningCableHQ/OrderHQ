@@ -24,6 +24,9 @@ class ProfileFragment : Fragment() {
         view.findViewById<TextView>(R.id.tvProfileEmail).text = activity.email
 
         view.findViewById<LinearLayout>(R.id.btnLogout).setOnClickListener {
+            // CLEAR — wipe the login session flag from SharedPreferences
+            PreferencesManager.getInstance(requireContext()).clearSession()
+
             val intent = Intent(requireContext(), MainActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)

@@ -20,7 +20,7 @@ class RegisterActivity : Activity(){
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
 
-        val ohqDB = DatabaseHelper(this)
+        val prefs = PreferencesManager.getInstance(this)
 
         val btnBack = findViewById<ImageButton>(R.id.btnBack)
         val btnShowPassword = findViewById<ImageButton>(R.id.btnShowPassword)
@@ -49,12 +49,12 @@ class RegisterActivity : Activity(){
             var isValid = true
 
             if(!isValidName(enterFirstName, enterLastName)) isValid = false
-            if(!isValidEmail(enterEmailAddress, ohqDB)) isValid = false
+            if(!isValidEmail(enterEmailAddress, prefs)) isValid = false
             if(!isValidMobileNumber(enterMobileNumber)) isValid = false
             if(!isValidBusinessName(enterBusinessName)) isValid = false
             if(!isValidPassword(enterPassword)) isValid = false
 
-            if(isValid) performRegister(enterFirstName, enterLastName, enterEmailAddress, enterMobileNumber, enterBusinessName, enterPassword, ohqDB)
+            if(isValid) performRegister(enterFirstName, enterLastName, enterEmailAddress, enterMobileNumber, enterBusinessName, enterPassword, prefs)
         }
         btnSignin.setOnClickListener {
             val Intent = Intent(this, LoginActivity::class.java)
@@ -82,23 +82,25 @@ class RegisterActivity : Activity(){
 
         editText.setSelection(editText.text.length)
     }
-    private fun performRegister(enterFirstName: EditText, enterSecondName : EditText, enterEmailAddress : EditText, enterMobileNumber : EditText, enterBusinessName : EditText, enterPassword : EditText, db : DatabaseHelper){
-        val firstName = enterFirstName.text.toString().trim()
-        val secondName = enterSecondName.text.toString().trim()
+    private fun performRegister(
+        enterFirstName: EditText, enterSecondName: EditText,
+        enterEmailAddress: EditText, enterMobileNumber: EditText,
+        enterBusinessName: EditText, enterPassword: EditText,
+        prefs: PreferencesManager
+    ) {
+        val firstName    = enterFirstName.text.toString().trim()
+        val secondName   = enterSecondName.text.toString().trim()
         val emailAddress = enterEmailAddress.text.toString().trim()
         val mobileNumber = enterMobileNumber.text.toString().trim()
         val businessName = enterBusinessName.text.toString().trim()
-        val password = enterPassword.text.toString().trim()
+        val password     = enterPassword.text.toString().trim()
 
-        val isInserted : Boolean = db.insertData(firstName, secondName, emailAddress, mobileNumber, businessName, password)
+        prefs.saveUserProfile(firstName, secondName, emailAddress, mobileNumber, businessName, password)
 
-        if(isInserted){
-            Toast.makeText(this, "Register successful!", Toast.LENGTH_SHORT).show()
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-            finish()
-        }
-
+        Toast.makeText(this, "Register successful!", Toast.LENGTH_SHORT).show()
+        val intent = Intent(this, LoginActivity::class.java)
+        startActivity(intent)
+        finish()
     }
 
 
@@ -119,22 +121,23 @@ class RegisterActivity : Activity(){
 
         return isValid
     }
-    private fun isValidEmail(emailAddressField:EditText, db : DatabaseHelper) : Boolean{
+    private fun isValidEmail(emailAddressField: EditText, prefs: PreferencesManager): Boolean {
         var isValid = true
         val emailAddress = emailAddressField.text.toString().trim()
 
-        if(emailAddress.isEmpty()){
+        if (emailAddress.isEmpty()) {
             setFieldError(emailAddressField, "Email address is required")
             isValid = false
-        }else if(!isValidEmailFormat(emailAddress)){
+        } else if (!isValidEmailFormat(emailAddress)) {
             setFieldError(emailAddressField, "Invalid email address")
             isValid = false
-        }else if(db.emailExists(emailAddress)){
+        } else if (prefs.emailExists(emailAddress)) {   // RETRIEVE — duplicate check
             setFieldError(emailAddressField, "Email already exists")
             Toast.makeText(this, "Email already exists", Toast.LENGTH_SHORT).show()
             isValid = false
-        }else resetFieldError(emailAddressField)
-
+        } else {
+            resetFieldError(emailAddressField)
+        }
         return isValid
     }
 
