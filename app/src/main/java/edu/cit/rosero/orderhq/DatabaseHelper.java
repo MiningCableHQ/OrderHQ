@@ -142,7 +142,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
             placeholders.append(i == 0 ? "?" : ",?");
         }
         Cursor cursor = db.rawQuery(
-                "SELECT * FROM orders_table WHERE STATUS IN (" + placeholders + ") ORDER BY ID DESC",
+                "SELECT * FROM orders_table WHERE STATUS IN (" + placeholders + ") ORDER BY ORDER_ID DESC",  // Changed from ID to ORDER_ID
                 statuses
         );
         if (cursor.moveToFirst()) {
@@ -163,7 +163,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public List<Order> getAllOrders() {
         SQLiteDatabase db = this.getReadableDatabase();
         List<Order> orders = new ArrayList<>();
-        Cursor cursor = db.rawQuery("SELECT * FROM orders_table ORDER BY ID DESC", null);
+        Cursor cursor = db.rawQuery("SELECT * FROM orders_table ORDER BY ORDER_ID DESC", null);  // Changed from ID to ORDER_ID
         if (cursor.moveToFirst()) {
             do {
                 orders.add(new Order(
@@ -183,7 +183,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues cv = new ContentValues();
         cv.put("STATUS", newStatus);
-        int rows = db.update("orders_table", cv, "ID = ?", new String[]{String.valueOf(id)});
+        int rows = db.update("orders_table", cv, "ORDER_ID = ?", new String[]{String.valueOf(id)});  // Changed from ID to ORDER_ID
         return rows > 0;
     }
 
