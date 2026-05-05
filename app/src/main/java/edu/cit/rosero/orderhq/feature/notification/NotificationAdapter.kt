@@ -1,10 +1,12 @@
-package edu.cit.rosero.orderhq
+package edu.cit.rosero.orderhq.feature.notification
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import edu.cit.rosero.orderhq.R
+import edu.cit.rosero.orderhq.core.model.Order
 
 class NotificationAdapter(private val orders: List<Order>) :
     RecyclerView.Adapter<NotificationAdapter.ViewHolder>() {

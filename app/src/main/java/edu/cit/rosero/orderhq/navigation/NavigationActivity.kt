@@ -1,9 +1,15 @@
-package edu.cit.rosero.orderhq
+package edu.cit.rosero.orderhq.navigation
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import edu.cit.rosero.orderhq.CreateOrderFragment
+import edu.cit.rosero.orderhq.HistoryFragment
+import edu.cit.rosero.orderhq.HomeFragment
+import edu.cit.rosero.orderhq.ProfileFragment
+import edu.cit.rosero.orderhq.R
 import edu.cit.rosero.orderhq.databinding.ActivityNavigationBinding
+import edu.cit.rosero.orderhq.feature.orders.OrdersFragment
 
 class NavigationActivity : AppCompatActivity() {
 

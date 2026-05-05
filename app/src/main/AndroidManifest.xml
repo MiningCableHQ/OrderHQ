@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:name=".app.OrderHQApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -13,14 +14,14 @@
         android:theme="@style/Theme.OrderHQ"
         tools:targetApi="31">
 
-        <activity android:name=".LoginActivity"/>
-        <activity android:name=".RegisterActivity"/>
-        <activity android:name=".NavigationActivity"/>
-        <activity android:name=".NotificationActivity"/>
-        <activity android:name=".OrderDetailActivity"/>
+        <activity android:name=".feature.auth.LoginActivity"/>
+        <activity android:name=".feature.auth.RegisterActivity"/>
+        <activity android:name=".navigation.NavigationActivity"/>
+        <activity android:name=".feature.notification.NotificationActivity"/>
+        <activity android:name=".feature.orderdetail.OrderDetailActivity"/>
 
         <activity
-            android:name=".MainActivity"
+            android:name=".feature.auth.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -1,11 +1,12 @@
-package edu.cit.rosero.orderhq
+package edu.cit.rosero.orderhq.feature.notification
 
 import android.os.Bundle
 import android.widget.ImageButton
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import edu.cit.rosero.orderhq.R
+import edu.cit.rosero.orderhq.core.data.DatabaseHelper
 
 class NotificationActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

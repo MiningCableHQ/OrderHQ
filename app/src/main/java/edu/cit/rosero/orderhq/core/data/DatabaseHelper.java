@@ -1,4 +1,4 @@
-package edu.cit.rosero.orderhq;
+package edu.cit.rosero.orderhq.core.data;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import androidx.annotation.Nullable;
+
+import edu.cit.rosero.orderhq.core.model.Order;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String DATABASE_NAME = "OrderHQ.db";

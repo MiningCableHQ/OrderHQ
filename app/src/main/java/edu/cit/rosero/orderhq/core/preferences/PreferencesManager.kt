@@ -1,4 +1,4 @@
-package edu.cit.rosero.orderhq
+package edu.cit.rosero.orderhq.core.preferences
 
 import android.content.Context
 import android.content.SharedPreferences

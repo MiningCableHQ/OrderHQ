@@ -1,4 +1,4 @@
-package edu.cit.rosero.orderhq
+package edu.cit.rosero.orderhq.core.model
 
 data class Order(
     val id: Int = 0,
