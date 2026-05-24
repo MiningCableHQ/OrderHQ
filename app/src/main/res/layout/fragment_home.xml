@@ -61,9 +61,34 @@
                     app:cardElevation="2dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
                         android:orientation="vertical" android:padding="14dp">
-                        <TextView android:text="🛒 Pending Orders" android:textSize="13sp" android:textColor="#555555" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                        <TextView android:id="@+id/tvPending" android:text="0"
-                            android:textSize="36sp" android:textStyle="bold" android:textColor="#333333" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <LinearLayout
+                            android:layout_width = "wrap_content"
+                            android:layout_height = "wrap_content"
+                            android:orientation="horizontal">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/ic_pending"
+                                android:tint="#454545"/>
+
+                            <TextView
+                                android:text=" Pending Orders"
+                                android:textSize="13sp"
+                                android:textColor="#454545"
+                                android:textStyle="bold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvPending"
+                            android:text="0"
+                            android:textSize="36sp"
+                            android:textStyle="bold"
+                            android:textColor="#454545"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
@@ -77,9 +102,33 @@
                     app:cardElevation="2dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
                         android:orientation="vertical" android:padding="14dp">
-                        <TextView android:text="🚚 For Delivery" android:textSize="13sp" android:textColor="#555555" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                        <TextView android:id="@+id/tvDelivery" android:text="0"
-                            android:textSize="36sp" android:textStyle="bold" android:textColor="#333333" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <LinearLayout
+                            android:layout_width = "wrap_content"
+                            android:layout_height = "wrap_content"
+                            android:orientation="horizontal">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/ic_delivery"
+                                android:tint="#454545"/>
+                            <TextView
+                                android:text=" For Delivery"
+                                android:textSize="13sp"
+                                android:textColor="#454545"
+                                android:textStyle="bold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvDelivery"
+                            android:text="0"
+                            android:textSize="36sp"
+                            android:textStyle="bold"
+                            android:textColor="#454545"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
@@ -93,9 +142,33 @@
                     app:cardElevation="2dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
                         android:orientation="vertical" android:padding="14dp">
-                        <TextView android:text="✅ Accepted Orders" android:textSize="13sp" android:textColor="#555555" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                        <TextView android:id="@+id/tvAccepted" android:text="0"
-                            android:textSize="36sp" android:textStyle="bold" android:textColor="#333333" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <LinearLayout
+                            android:layout_width = "wrap_content"
+                            android:layout_height = "wrap_content"
+                            android:orientation="horizontal">
+                            <ImageView
+                                android:layout_width="18dp"
+                                android:layout_height="20dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/ic_accepted"
+                                android:tint="#454545"/>
+                            <TextView
+                                android:text=" Accepted Orders"
+                                android:textSize="13sp"
+                                android:textColor="#454545"
+                                android:textStyle="bold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvAccepted"
+                            android:text="0"
+                            android:textSize="36sp"
+                            android:textStyle="bold"
+                            android:textColor="#454545"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
@@ -109,9 +182,33 @@
                     app:cardElevation="2dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
                         android:orientation="vertical" android:padding="14dp">
-                        <TextView android:text="💰 Paid Orders" android:textSize="13sp" android:textColor="#555555" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                        <TextView android:id="@+id/tvPaid" android:text="0"
-                            android:textSize="36sp" android:textStyle="bold" android:textColor="#333333" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                        <LinearLayout
+                            android:layout_width = "wrap_content"
+                            android:layout_height = "wrap_content"
+                            android:orientation="horizontal">
+                            <ImageView
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/ic_paid"
+                                android:tint="#454545"/>
+                            <TextView
+                                android:text=" Paid Orders"
+                                android:textSize="13sp"
+                                android:textColor="#454545"
+                                android:textStyle="bold"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvPaid"
+                            android:text="0"
+                            android:textSize="36sp"
+                            android:textStyle="bold"
+                            android:textColor="#454545"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
@@ -128,7 +225,7 @@
                     android:orientation="vertical" android:padding="16dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                         android:orientation="horizontal">
-                        <TextView android:text="Daily Revenue" android:textStyle="bold"
+                        <TextView android:text="Daily Revenue " android:textStyle="bold"
                             android:textColor="#3EE594" android:textSize="14sp"
                             android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                         <TextView android:id="@+id/tvDailyDate" android:textSize="12sp"

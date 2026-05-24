@@ -9,7 +9,10 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import edu.cit.rosero.orderhq.app.OrderHQApp
+import edu.cit.rosero.orderhq.app.navigateTo
 import edu.cit.rosero.orderhq.feature.auth.MainActivity
+import edu.cit.rosero.orderhq.feature.profile.EditProfileActivity
+import edu.cit.rosero.orderhq.feature.settings.SettingsActivity
 
 class ProfileFragment : Fragment(), ProfileContract.View {
 
@@ -22,13 +25,30 @@ class ProfileFragment : Fragment(), ProfileContract.View {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        presenter = ProfilePresenter(OrderHQApp.instance.preferencesManager)
+        presenter = ProfilePresenter(
+            OrderHQApp.instance.database,
+            OrderHQApp.instance.preferencesManager
+        )
         presenter.attachView(this)
+
+        view.findViewById<LinearLayout>(R.id.btnEditProfile).setOnClickListener {
+            presenter.onEditProfileClicked()
+        }
+
+        view.findViewById<LinearLayout>(R.id.btnSettings).setOnClickListener {
+            presenter.onSettingsClicked()
+        }
 
         view.findViewById<LinearLayout>(R.id.btnLogout).setOnClickListener {
             presenter.onLogoutClicked()
         }
 
+        presenter.loadProfile()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Refresh profile in case name/business was edited
         presenter.loadProfile()
     }
 
@@ -52,5 +72,13 @@ class ProfileFragment : Fragment(), ProfileContract.View {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         }
         startActivity(intent)
+    }
+
+    override fun navigateToEditProfile() {
+        navigateTo<EditProfileActivity>()
+    }
+
+    override fun navigateToSettings() {
+        navigateTo<SettingsActivity>()
     }
 }

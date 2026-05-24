@@ -45,8 +45,7 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="end">
+            android:orientation="vertical">
 
             <TextView android:id="@+id/tvDateOrdered"
                 android:layout_width="wrap_content"
@@ -68,14 +67,14 @@
                 android:textColor="#3EE594"/>
         </LinearLayout>
 
-        <ImageView
-            android:layout_width="16dp"
-            android:layout_height="match_parent"
-            android:layout_gravity="center_vertical"
-            android:src="@drawable/back"
-            android:rotation="180"
+        <ImageView android:id="@+id/tvRightButton"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:scaleType="fitCenter"
+            android:layout_gravity="bottom"
+            android:src="@drawable/ic_rightarrow"
             android:layout_marginStart="4dp"
-            android:tint="#888888"/>
+            android:tint="#454545"/>
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

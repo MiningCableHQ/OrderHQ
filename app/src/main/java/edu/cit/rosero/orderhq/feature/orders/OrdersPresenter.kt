@@ -2,9 +2,11 @@ package edu.cit.rosero.orderhq.feature.orders
 
 import edu.cit.rosero.orderhq.core.data.DatabaseHelper
 import edu.cit.rosero.orderhq.core.model.Order
+import edu.cit.rosero.orderhq.core.preferences.PreferencesManager
 
 class OrdersPresenter(
-    private val database: DatabaseHelper
+    private val database: DatabaseHelper,
+    private val prefs: PreferencesManager
 ) : OrdersContract.Presenter {
 
     private var view: OrdersContract.View? = null
@@ -14,7 +16,8 @@ class OrdersPresenter(
     }
 
     override fun loadOrders() {
-        val orders = database.getOrdersByStatus("Pending", "Accepted", "For Delivery")
+        val userId = prefs.getLoggedInUserId()
+        val orders = database.getOrdersByStatus(userId, "Pending", "Accepted", "For Delivery")
         view?.showOrders(orders)
     }
 

@@ -6,7 +6,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import edu.cit.rosero.orderhq.R
-import edu.cit.rosero.orderhq.core.data.DatabaseHelper
+import edu.cit.rosero.orderhq.app.OrderHQApp
 
 class NotificationActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -17,8 +17,10 @@ class NotificationActivity : AppCompatActivity() {
             finish()
         }
 
-        val db = DatabaseHelper(this)
-        val orders = db.getOrdersByStatus("For Delivery", "Accepted")
+        val db = OrderHQApp.instance.database
+        val prefs = OrderHQApp.instance.preferencesManager
+        val userId = prefs.getLoggedInUserId()
+        val orders = db.getOrdersByStatus(userId, "For Delivery", "Accepted")
 
         val rv = findViewById<RecyclerView>(R.id.rvNotifications)
         rv.layoutManager = LinearLayoutManager(this)

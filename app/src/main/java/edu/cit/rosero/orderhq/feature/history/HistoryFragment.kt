@@ -26,13 +26,21 @@ class HistoryFragment : Fragment(), HistoryContract.View {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        presenter = HistoryPresenter(OrderHQApp.instance.database)
+        presenter = HistoryPresenter(
+            OrderHQApp.instance.database,
+            OrderHQApp.instance.preferencesManager
+        )
         presenter.attachView(this)
 
         view.findViewById<ImageButton>(R.id.btnNotification).setOnClickListener {
             presenter.onNotificationClicked()
         }
 
+        presenter.loadHistory()
+    }
+
+    override fun onResume() {
+        super.onResume()
         presenter.loadHistory()
     }
 
@@ -46,7 +54,8 @@ class HistoryFragment : Fragment(), HistoryContract.View {
     override fun showOrders(orders: List<Order>) {
         val rv = requireView().findViewById<RecyclerView>(R.id.rvHistory)
         rv.layoutManager = LinearLayoutManager(requireContext())
-        rv.adapter = OrderAdapter(orders) { order ->
+        val currency = OrderHQApp.instance.preferencesManager.getCurrencySymbol()
+        rv.adapter = OrderAdapter(orders, currency) { order ->
             presenter.onOrderClicked(order)
         }
     }

@@ -55,7 +55,8 @@ class OrderDetailActivity : AppCompatActivity(), OrderDetailContract.View {
         findViewById<TextView>(R.id.tvDetailClient).text      = "Client: $clientName"
         findViewById<TextView>(R.id.tvDetailDateOrdered).text = "Date Ordered: $dateOrdered"
         findViewById<TextView>(R.id.tvDetailDateDeliver).text = "Date To Deliver: $dateDeliver"
-        findViewById<TextView>(R.id.tvDetailAmount).text      = "Amount: ₱${String.format("%.2f", amount)}"
+        val currency = OrderHQApp.instance.preferencesManager.getCurrencySymbol()
+        findViewById<TextView>(R.id.tvDetailAmount).text      = "Amount: $currency${String.format("%.2f", amount)}"
         findViewById<TextView>(R.id.tvDetailStatus).text      = "Status: $status"
         findViewById<TextView>(R.id.tvDetailNote).text        = if (note.isEmpty()) "Note: —" else "Note: $note"
     }

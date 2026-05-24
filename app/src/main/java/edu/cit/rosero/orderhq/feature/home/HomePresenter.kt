@@ -1,12 +1,14 @@
 package edu.cit.rosero.orderhq
 
 import edu.cit.rosero.orderhq.core.data.DatabaseHelper
+import edu.cit.rosero.orderhq.core.preferences.PreferencesManager
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
 class HomePresenter(
-    private val database: DatabaseHelper
+    private val database: DatabaseHelper,
+    private val prefs: PreferencesManager
 ) : HomeContract.Presenter {
 
     private var view: HomeContract.View? = null
@@ -16,7 +18,8 @@ class HomePresenter(
     }
 
     override fun loadDashboard() {
-        val orders = database.getAllOrders()
+        val userId = prefs.getLoggedInUserId()
+        val orders = database.getAllOrders(userId)
 
         // Order counts by status
         val pending     = orders.count { it.status == "Pending" }
@@ -25,16 +28,16 @@ class HomePresenter(
         val paid        = orders.count { it.status == "Paid" }
         view?.showOrderCounts(pending, forDelivery, accepted, paid)
 
-        // Daily revenue — only Paid orders matching today's date
-        val sdf = SimpleDateFormat("M/d/yyyy", Locale.getDefault())
+        // Daily revenue using the configured date format
+        val fmt = prefs.getDateFormat()
         val today = Calendar.getInstance()
-        val todayStr = SimpleDateFormat("MMM d, yyyy", Locale.getDefault()).format(today.time)
+        val todayStr = SimpleDateFormat(fmt, Locale.getDefault()).format(today.time)
         val dailyRevenue = orders.filter {
-            it.status == "Paid" && it.dateOrdered == sdf.format(today.time)
+            it.status == "Paid" && it.dateOrdered == todayStr
         }.sumOf { it.amount }
         view?.showDailyRevenue(dailyRevenue, todayStr)
 
-        // Weekly and monthly — currently all Paid orders (matches original logic)
+        // Weekly and monthly — all Paid orders (original logic preserved)
         val totalPaidRevenue = orders.filter { it.status == "Paid" }.sumOf { it.amount }
         view?.showWeeklyRevenue(totalPaidRevenue)
         view?.showMonthlyRevenue(totalPaidRevenue)

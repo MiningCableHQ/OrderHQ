@@ -10,7 +10,9 @@ import android.widget.EditText
 import androidx.fragment.app.Fragment
 import edu.cit.rosero.orderhq.app.OrderHQApp
 import edu.cit.rosero.orderhq.app.showToast
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Locale
 
 class CreateOrderFragment : Fragment(), CreateOrderContract.View {
 
@@ -37,7 +39,10 @@ class CreateOrderFragment : Fragment(), CreateOrderContract.View {
         etAmount      = view.findViewById(R.id.etAmount)
         etNote        = view.findViewById(R.id.etNote)
 
-        presenter = CreateOrderPresenter(OrderHQApp.instance.database)
+        presenter = CreateOrderPresenter(
+            OrderHQApp.instance.database,
+            OrderHQApp.instance.preferencesManager
+        )
         presenter.attachView(this)
 
         etDateOrdered.setOnClickListener { showDatePicker(etDateOrdered) }
@@ -64,17 +69,9 @@ class CreateOrderFragment : Fragment(), CreateOrderContract.View {
 
     // ── CreateOrderContract.View ─────────────────────────────────────────────
 
-    override fun showValidationError(message: String) {
-        showToast(message)
-    }
-
-    override fun showSaveSuccess() {
-        showToast("Order saved!")
-    }
-
-    override fun showSaveFailure() {
-        showToast("Failed to save order")
-    }
+    override fun showValidationError(message: String) { showToast(message) }
+    override fun showSaveSuccess()  { showToast("Order saved!") }
+    override fun showSaveFailure()  { showToast("Failed to save order") }
 
     override fun clearForm() {
         etOrderName.text.clear()
@@ -89,8 +86,10 @@ class CreateOrderFragment : Fragment(), CreateOrderContract.View {
 
     private fun showDatePicker(field: EditText) {
         val cal = Calendar.getInstance()
+        val fmt = OrderHQApp.instance.preferencesManager.getDateFormat()
         DatePickerDialog(requireContext(), { _, y, m, d ->
-            field.setText("${m + 1}/$d/$y")
+            val selected = Calendar.getInstance().apply { set(y, m, d) }
+            field.setText(SimpleDateFormat(fmt, Locale.getDefault()).format(selected.time))
         }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
     }
 }

@@ -19,7 +19,7 @@ class RegisterActivity : Activity() {
 
     private var isPasswordVisible = false
 
-    // Use Application singleton — no per-screen instantiation
+    private val db    by lazy { OrderHQApp.instance.database }
     private val prefs by lazy { OrderHQApp.instance.preferencesManager }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -77,7 +77,7 @@ class RegisterActivity : Activity() {
         firstName: EditText, lastName: EditText, email: EditText,
         mobile: EditText, business: EditText, password: EditText
     ) {
-        prefs.saveUserProfile(
+        val userId = db.registerUser(
             firstName.text.toString().trim(),
             lastName.text.toString().trim(),
             email.text.toString().trim(),
@@ -85,9 +85,13 @@ class RegisterActivity : Activity() {
             business.text.toString().trim(),
             password.text.toString().trim()
         )
-        showToast("Register successful!")
-        navigateTo<LoginActivity>()
-        finish()
+        if (userId != -1L) {
+            showToast("Register successful!")
+            navigateTo<LoginActivity>()
+            finish()
+        } else {
+            showToast("Registration failed. Please try again.")
+        }
     }
 
     // ── Validation helpers ───────────────────────────────────────────────────
@@ -108,7 +112,7 @@ class RegisterActivity : Activity() {
             !android.util.Patterns.EMAIL_ADDRESS.matcher(value).matches() -> {
                 field.setError("Invalid email address"); false
             }
-            prefs.emailExists(value) -> {
+            db.emailExists(value) -> {
                 field.setError("Email already exists")
                 showToast("Email already exists")
                 false

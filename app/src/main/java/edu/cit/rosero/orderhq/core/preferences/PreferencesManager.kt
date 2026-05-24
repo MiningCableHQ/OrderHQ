@@ -4,10 +4,8 @@ import android.content.Context
 import android.content.SharedPreferences
 
 /**
- * Singleton utility class that handles all SharedPreferences operations
- * for user session and profile data.
- *
- * Usage: PreferencesManager.getInstance(context).someMethod()
+ * Singleton that stores only the session state and app-wide settings.
+ * All user profile data now lives in the SQLite user_table via DatabaseHelper.
  */
 class PreferencesManager private constructor(context: Context) {
 
@@ -15,15 +13,16 @@ class PreferencesManager private constructor(context: Context) {
         .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     companion object {
-        private const val PREFS_NAME      = "orderhq_prefs"
+        private const val PREFS_NAME = "orderhq_prefs"
 
-        // Keys
-        private const val KEY_IS_LOGGED_IN    = "is_logged_in"
-        private const val KEY_FIRST_NAME      = "first_name"
-        private const val KEY_LAST_NAME       = "last_name"
-        private const val KEY_EMAIL           = "email"
-        private const val KEY_MOBILE_NUMBER   = "mobile_number"
-        private const val KEY_BUSINESS_NAME   = "business_name"
+        // Session keys
+        private const val KEY_IS_LOGGED_IN      = "is_logged_in"
+        private const val KEY_LOGGED_IN_USER_ID  = "logged_in_user_id"
+
+        // Settings keys
+        private const val KEY_CURRENCY_SYMBOL        = "currency_symbol"
+        private const val KEY_DATE_FORMAT            = "date_format"
+        private const val KEY_NOTIFICATIONS_ENABLED  = "notifications_enabled"
 
         @Volatile
         private var instance: PreferencesManager? = null
@@ -36,113 +35,57 @@ class PreferencesManager private constructor(context: Context) {
     }
 
     // -------------------------------------------------------------------------
-    // SAVE — called on successful registration AND login
+    // SESSION
     // -------------------------------------------------------------------------
 
-    /**
-     * Saves the full user profile to SharedPreferences.
-     * Call this when a user registers so their data is available for login.
-     */
-    fun saveUserProfile(
-        firstName: String,
-        lastName: String,
-        email: String,
-        mobileNumber: String,
-        businessName: String,
-        password: String          // stored only for credential validation
-    ) {
-        prefs.edit()
-            .putString(KEY_FIRST_NAME,    firstName)
-            .putString(KEY_LAST_NAME,     lastName)
-            .putString(KEY_EMAIL,         email)
-            .putString(KEY_MOBILE_NUMBER, mobileNumber)
-            .putString(KEY_BUSINESS_NAME, businessName)
-            .putString("password",        password)
-            .apply()              // apply() is async and non-blocking
-    }
-
-    /**
-     * Marks the user as logged in and records the active session email.
-     * Call this on successful login.
-     */
-    fun saveLoginSession(email: String) {
+    /** Marks the user as logged in and stores their database user ID. */
+    fun saveLoginSession(userId: Int) {
         prefs.edit()
             .putBoolean(KEY_IS_LOGGED_IN, true)
-            .putString(KEY_EMAIL, email)
+            .putInt(KEY_LOGGED_IN_USER_ID, userId)
             .apply()
     }
 
-    // -------------------------------------------------------------------------
-    // RETRIEVE — called anywhere user data needs to be displayed
-    // -------------------------------------------------------------------------
+    fun isLoggedIn(): Boolean = prefs.getBoolean(KEY_IS_LOGGED_IN, false)
 
-    fun isLoggedIn(): Boolean    = prefs.getBoolean(KEY_IS_LOGGED_IN, false)
-    fun getFirstName(): String   = prefs.getString(KEY_FIRST_NAME,    "") ?: ""
-    fun getLastName(): String    = prefs.getString(KEY_LAST_NAME,     "") ?: ""
-    fun getEmail(): String       = prefs.getString(KEY_EMAIL,         "") ?: ""
-    fun getMobileNumber(): String= prefs.getString(KEY_MOBILE_NUMBER, "") ?: ""
-    fun getBusinessName(): String= prefs.getString(KEY_BUSINESS_NAME, "") ?: ""
+    /** Returns the logged-in user's database ID, or -1 if not set. */
+    fun getLoggedInUserId(): Int = prefs.getInt(KEY_LOGGED_IN_USER_ID, -1)
 
-    /**
-     * Validates login credentials against the stored values.
-     * Returns true only if both email AND password match exactly.
-     */
-    fun validateCredentials(email: String, password: String): Boolean {
-        val storedEmail    = prefs.getString(KEY_EMAIL,    null)
-        val storedPassword = prefs.getString("password",  null)
-        return email == storedEmail && password == storedPassword
-    }
-
-    /**
-     * Checks whether an email is already registered (for duplicate check on register).
-     */
-    fun emailExists(email: String): Boolean {
-        val storedEmail = prefs.getString(KEY_EMAIL, null)
-        return email.equals(storedEmail, ignoreCase = true)
-    }
-
-    // -------------------------------------------------------------------------
-    // UPDATE — called when user edits their profile
-    // -------------------------------------------------------------------------
-
-    /**
-     * Updates only the display name fields. Other fields remain unchanged.
-     * This demonstrates a targeted SharedPreferences update (not a full rewrite).
-     */
-    fun updateDisplayName(firstName: String, lastName: String) {
-        prefs.edit()
-            .putString(KEY_FIRST_NAME, firstName)
-            .putString(KEY_LAST_NAME,  lastName)
-            .apply()
-    }
-
-    /**
-     * Updates a single arbitrary string value by key.
-     * Useful for granular field edits from a settings screen.
-     */
-    fun updateField(key: String, value: String) {
-        prefs.edit().putString(key, value).apply()
-    }
-
-    // -------------------------------------------------------------------------
-    // CLEAR — called on logout
-    // -------------------------------------------------------------------------
-
-    /**
-     * Clears only the session flag without erasing the stored profile.
-     * The user's registration data is retained; only the login state is reset.
-     */
+    /** Clears the session flag without touching settings. */
     fun clearSession() {
         prefs.edit()
             .putBoolean(KEY_IS_LOGGED_IN, false)
+            .remove(KEY_LOGGED_IN_USER_ID)
             .apply()
     }
 
-    /**
-     * Wipes ALL SharedPreferences data completely.
-     * Use this if you want logout to fully erase the user (e.g., multi-user support).
-     */
+    /** Wipes ALL SharedPreferences data (session + settings). */
     fun clearAll() {
         prefs.edit().clear().apply()
+    }
+
+    // -------------------------------------------------------------------------
+    // SETTINGS
+    // -------------------------------------------------------------------------
+
+    fun getCurrencySymbol(): String =
+        prefs.getString(KEY_CURRENCY_SYMBOL, "₱") ?: "₱"
+
+    fun saveCurrencySymbol(symbol: String) {
+        prefs.edit().putString(KEY_CURRENCY_SYMBOL, symbol).apply()
+    }
+
+    fun getDateFormat(): String =
+        prefs.getString(KEY_DATE_FORMAT, "MMM d, yyyy") ?: "MMM d, yyyy"
+
+    fun saveDateFormat(format: String) {
+        prefs.edit().putString(KEY_DATE_FORMAT, format).apply()
+    }
+
+    fun isNotificationsEnabled(): Boolean =
+        prefs.getBoolean(KEY_NOTIFICATIONS_ENABLED, true)
+
+    fun saveNotificationsEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_NOTIFICATIONS_ENABLED, enabled).apply()
     }
 }

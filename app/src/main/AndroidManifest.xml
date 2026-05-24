@@ -19,6 +19,8 @@
         <activity android:name=".navigation.NavigationActivity"/>
         <activity android:name=".feature.notification.NotificationActivity"/>
         <activity android:name=".feature.orderdetail.OrderDetailActivity"/>
+        <activity android:name=".feature.settings.SettingsActivity"/>
+        <activity android:name=".feature.profile.EditProfileActivity"/>
 
         <activity
             android:name=".feature.auth.MainActivity"

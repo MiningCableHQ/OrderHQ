@@ -16,12 +16,13 @@ import edu.cit.rosero.orderhq.app.clearError
 import edu.cit.rosero.orderhq.app.navigateTo
 import edu.cit.rosero.orderhq.app.showLongToast
 import edu.cit.rosero.orderhq.app.showToast
+import edu.cit.rosero.orderhq.core.model.User
 
 class LoginActivity : Activity() {
 
     private var isPasswordVisible = false
 
-    // Accessed from the Application singleton — no need to re-instantiate
+    private val db    by lazy { OrderHQApp.instance.database }
     private val prefs by lazy { OrderHQApp.instance.preferencesManager }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -77,6 +78,7 @@ class LoginActivity : Activity() {
         val email    = emailField.text.toString().trim()
         val password = passwordField.text.toString().trim()
         var isValid  = true
+        var user: User? = null
 
         when {
             email.isEmpty() -> { emailField.setError("Email address is required"); isValid = false }
@@ -86,27 +88,34 @@ class LoginActivity : Activity() {
             else -> emailField.clearError()
         }
 
-        when {
-            password.isEmpty() -> { passwordField.setError("Password is required"); isValid = false }
-            !prefs.validateCredentials(email, password) -> {
-                emailField.setError("Incorrect email or password")
-                passwordField.setError("Incorrect email or password")
-                showToast("Incorrect email or password")
-                isValid = false
+        if (isValid) {
+            when {
+                password.isEmpty() -> { passwordField.setError("Password is required"); isValid = false }
+                else -> {
+                    user = db.getUserByEmailAndPassword(email, password)
+                    if (user == null) {
+                        emailField.setError("Incorrect email or password")
+                        passwordField.setError("Incorrect email or password")
+                        showToast("Incorrect email or password")
+                        isValid = false
+                    } else {
+                        passwordField.clearError()
+                    }
+                }
             }
-            else -> passwordField.clearError()
         }
 
-        if (isValid) performLogin(email)
+        if (isValid && user != null) performLogin(user)
     }
 
-    private fun performLogin(email: String) {
-        prefs.saveLoginSession(email)
+    private fun performLogin(user: User) {
+        prefs.saveLoginSession(user.id)
         showToast("Login successful!")
         navigateTo<NavigationActivity> {
-            putExtra("FIRST_NAME",    prefs.getFirstName())
-            putExtra("BUSINESS_NAME", prefs.getBusinessName())
-            putExtra("EMAIL",         email)
+            putExtra("USER_ID",       user.id)
+            putExtra("FIRST_NAME",    user.firstName)
+            putExtra("BUSINESS_NAME", user.businessName)
+            putExtra("EMAIL",         user.email)
         }
         setResult(RESULT_OK)
         finish()

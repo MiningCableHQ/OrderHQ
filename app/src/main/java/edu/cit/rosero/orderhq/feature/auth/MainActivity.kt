@@ -25,13 +25,21 @@ class MainActivity : AppCompatActivity() {
 
         val prefs = OrderHQApp.instance.preferencesManager
         if (prefs.isLoggedIn()) {
-            navigateTo<NavigationActivity> {
-                putExtra("FIRST_NAME",    prefs.getFirstName())
-                putExtra("BUSINESS_NAME", prefs.getBusinessName())
-                putExtra("EMAIL",         prefs.getEmail())
+            val userId = prefs.getLoggedInUserId()
+            val user = OrderHQApp.instance.database.getUserById(userId)
+            if (user != null) {
+                navigateTo<NavigationActivity> {
+                    putExtra("USER_ID",       user.id)
+                    putExtra("FIRST_NAME",    user.firstName)
+                    putExtra("BUSINESS_NAME", user.businessName)
+                    putExtra("EMAIL",         user.email)
+                }
+                finish()
+                return
+            } else {
+                // Stale session — DB was cleared; force re-login
+                prefs.clearSession()
             }
-            finish()
-            return
         }
 
         enableEdgeToEdge()

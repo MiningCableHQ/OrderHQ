@@ -15,7 +15,6 @@ class HomeFragment : Fragment(), HomeContract.View {
 
     private lateinit var presenter: HomePresenter
 
-    // View references — resolved once in onViewCreated
     private lateinit var tvPending: TextView
     private lateinit var tvDelivery: TextView
     private lateinit var tvAccepted: TextView
@@ -41,13 +40,18 @@ class HomeFragment : Fragment(), HomeContract.View {
         tvWeeklyRevenue  = view.findViewById(R.id.tvWeeklyRevenue)
         tvMonthlyRevenue = view.findViewById(R.id.tvMonthlyRevenue)
 
-        presenter = HomePresenter(OrderHQApp.instance.database)
+        presenter = HomePresenter(OrderHQApp.instance.database, OrderHQApp.instance.preferencesManager)
         presenter.attachView(this)
 
         view.findViewById<ImageButton>(R.id.btnNotification).setOnClickListener {
             presenter.onNotificationClicked()
         }
 
+        presenter.loadDashboard()
+    }
+
+    override fun onResume() {
+        super.onResume()
         presenter.loadDashboard()
     }
 
@@ -66,16 +70,19 @@ class HomeFragment : Fragment(), HomeContract.View {
     }
 
     override fun showDailyRevenue(amount: Double, dateLabel: String) {
-        tvDailyRevenue.text = "₱${String.format("%.2f", amount)}"
+        val currency = OrderHQApp.instance.preferencesManager.getCurrencySymbol()
+        tvDailyRevenue.text = "$currency${String.format("%.2f", amount)}"
         tvDailyDate.text    = "Date: $dateLabel"
     }
 
     override fun showWeeklyRevenue(amount: Double) {
-        tvWeeklyRevenue.text = "₱${String.format("%.2f", amount)}"
+        val currency = OrderHQApp.instance.preferencesManager.getCurrencySymbol()
+        tvWeeklyRevenue.text = "$currency${String.format("%.2f", amount)}"
     }
 
     override fun showMonthlyRevenue(amount: Double) {
-        tvMonthlyRevenue.text = "₱${String.format("%.2f", amount)}"
+        val currency = OrderHQApp.instance.preferencesManager.getCurrencySymbol()
+        tvMonthlyRevenue.text = "$currency${String.format("%.2f", amount)}"
     }
 
     override fun openNotifications() {
