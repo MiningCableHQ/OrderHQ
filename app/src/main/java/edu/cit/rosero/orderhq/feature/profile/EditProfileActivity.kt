@@ -1,6 +1,6 @@
 package edu.cit.rosero.orderhq.feature.profile
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.text.method.HideReturnsTransformationMethod
 import android.text.method.PasswordTransformationMethod
@@ -12,7 +12,7 @@ import edu.cit.rosero.orderhq.R
 import edu.cit.rosero.orderhq.app.OrderHQApp
 import edu.cit.rosero.orderhq.app.showToast
 
-class EditProfileActivity : Activity(), EditProfileContract.View {
+class EditProfileActivity : AppCompatActivity(), EditProfileContract.View {
 
     private lateinit var presenter: EditProfilePresenter
 

@@ -3,12 +3,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FAFAF2">
+    android:background="@color/colorBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="80dp"
-        android:background="#FFFFFF"
+        android:background="@color/colorSurface"
         android:paddingTop="30dp"
         android:paddingLeft="20dp"
         android:orientation="horizontal"
@@ -33,7 +33,7 @@
             android:padding="20dp">
 
             <TextView android:text="Order Name" android:textStyle="bold"
-                android:textSize="15sp" android:textColor="#333333"
+                android:textSize="15sp" android:textColor="@color/colorTextDark"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"/>
             <EditText android:id="@+id/etOrderName"
@@ -44,7 +44,7 @@
                 android:layout_marginBottom="14dp"/>
 
             <TextView android:text="Client Name" android:textStyle="bold"
-                android:textSize="15sp" android:textColor="#333333"
+                android:textSize="15sp" android:textColor="@color/colorTextDark"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"/>
             <EditText android:id="@+id/etClientName"
@@ -55,7 +55,7 @@
                 android:layout_marginBottom="14dp"/>
 
             <TextView android:text="Date Ordered" android:textStyle="bold"
-                android:textSize="15sp" android:textColor="#333333"
+                android:textSize="15sp" android:textColor="@color/colorTextDark"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"/>
             <EditText android:id="@+id/etDateOrdered"
@@ -67,7 +67,7 @@
                 android:focusable="false" android:clickable="true"/>
 
             <TextView android:text="Date To Be Delivered" android:textStyle="bold"
-                android:textSize="15sp" android:textColor="#333333"
+                android:textSize="15sp" android:textColor="@color/colorTextDark"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"/>
             <EditText android:id="@+id/etDateDeliver"
@@ -79,7 +79,7 @@
                 android:focusable="false" android:clickable="true"/>
 
             <TextView android:text="Amount" android:textStyle="bold"
-                android:textSize="15sp" android:textColor="#333333"
+                android:textSize="15sp" android:textColor="@color/colorTextDark"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"/>
             <EditText android:id="@+id/etAmount"
@@ -91,7 +91,7 @@
                 android:layout_marginBottom="14dp"/>
 
             <TextView android:text="Note (Optional)" android:textStyle="bold"
-                android:textSize="15sp" android:textColor="#333333"
+                android:textSize="15sp" android:textColor="@color/colorTextDark"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"/>
             <EditText android:id="@+id/etNote"

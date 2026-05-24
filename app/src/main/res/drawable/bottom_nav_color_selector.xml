@@ -3,7 +3,7 @@
     <!-- Selected icon -->
     <item android:color="#3EE594" android:state_checked="true" />
     <!-- Unselected icon -->
-    <item android:color="#454545" android:state_checked="false" />
+    <item android:color="@color/colorNavUnselected" android:state_checked="false" />
     <!-- Default state -->
-    <item android:color="#808080" />
+    <item android:color="@color/colorNavDefault" />
 </selector>

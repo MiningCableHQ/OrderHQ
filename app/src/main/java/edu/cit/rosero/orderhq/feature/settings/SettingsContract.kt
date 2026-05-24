@@ -8,6 +8,7 @@ interface SettingsContract {
             dateFormat: String,
             notificationsEnabled: Boolean
         )
+        fun showDarkModeEnabled(enabled: Boolean)
         fun navigateBack()
     }
 
@@ -17,6 +18,7 @@ interface SettingsContract {
         fun onCurrencyChanged(symbol: String)
         fun onDateFormatChanged(format: String)
         fun onNotificationsToggled(enabled: Boolean)
+        fun onDarkModeToggled(enabled: Boolean)
         fun detachView()
     }
 }

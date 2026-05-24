@@ -3,12 +3,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FAFAF2">
+    android:background="@color/colorBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="80dp"
-        android:background="#FFFFFF"
+        android:background="@color/colorSurface"
         android:paddingTop="30dp"
         android:paddingLeft="20dp"
         android:paddingRight="20dp"
@@ -47,7 +47,7 @@
             android:text="Filter ▼"
             android:textSize="12sp"
             android:background="@android:color/transparent"
-            android:textColor="#333333"/>
+            android:textColor="@color/colorTextPrimary"/>
 
         <Button android:id="@+id/btnSort"
             android:layout_width="wrap_content"
@@ -55,7 +55,7 @@
             android:text="Sort ▼"
             android:textSize="12sp"
             android:background="@android:color/transparent"
-            android:textColor="#333333"/>
+            android:textColor="@color/colorTextPrimary"/>
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView

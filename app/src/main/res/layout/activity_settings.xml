@@ -4,14 +4,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#FAFAF2">
+    android:background="@color/colorBackground">
 
     <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="80dp"
         android:orientation="horizontal"
-        android:background="#FFFFFF"
+        android:background="@color/colorSurface"
         android:gravity="center_vertical"
         android:paddingStart="16dp"
         android:paddingEnd="24dp"
@@ -52,10 +52,45 @@
             android:orientation="vertical"
             android:padding="20dp">
 
+            <!-- Dark Mode card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorSurface"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="2dp"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Dark Mode"
+                        android:textSize="15sp"
+                        android:textColor="@color/colorTextPrimary" />
+
+                    <Switch
+                        android:id="@+id/swDarkMode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:thumbTint="#3EE594"
+                        android:trackTint="#AAEEDD" />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
             <!-- Currency Symbol card -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorSurface"
                 app:cardCornerRadius="12dp"
                 app:cardElevation="2dp"
                 android:layout_marginBottom="12dp">
@@ -72,7 +107,7 @@
                         android:text="Currency Symbol"
                         android:textSize="15sp"
                         android:textStyle="bold"
-                        android:textColor="#333333"
+                        android:textColor="@color/colorTextPrimary"
                         android:layout_marginBottom="12dp" />
 
                     <RadioGroup
@@ -87,7 +122,7 @@
                             android:layout_height="wrap_content"
                             android:text="₱ Peso"
                             android:textSize="14sp"
-                            android:textColor="#454545"
+                            android:textColor="@color/colorTextPrimary"
                             android:buttonTint="#3EE594"
                             android:layout_marginEnd="16dp" />
 
@@ -97,7 +132,7 @@
                             android:layout_height="wrap_content"
                             android:text="$ Dollar"
                             android:textSize="14sp"
-                            android:textColor="#454545"
+                            android:textColor="@color/colorTextPrimary"
                             android:buttonTint="#3EE594"
                             android:layout_marginEnd="16dp" />
 
@@ -107,7 +142,7 @@
                             android:layout_height="wrap_content"
                             android:text="€ Euro"
                             android:textSize="14sp"
-                            android:textColor="#454545"
+                            android:textColor="@color/colorTextPrimary"
                             android:buttonTint="#3EE594" />
 
                     </RadioGroup>
@@ -119,6 +154,7 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorSurface"
                 app:cardCornerRadius="12dp"
                 app:cardElevation="2dp"
                 android:layout_marginBottom="12dp">
@@ -135,7 +171,7 @@
                         android:text="Date Format"
                         android:textSize="15sp"
                         android:textStyle="bold"
-                        android:textColor="#333333"
+                        android:textColor="@color/colorTextPrimary"
                         android:layout_marginBottom="12dp" />
 
                     <RadioGroup
@@ -150,7 +186,7 @@
                             android:layout_height="wrap_content"
                             android:text="MMM d, yyyy  (e.g. Jan 1, 2025)"
                             android:textSize="14sp"
-                            android:textColor="#454545"
+                            android:textColor="@color/colorTextPrimary"
                             android:buttonTint="#3EE594"
                             android:layout_marginBottom="8dp" />
 
@@ -160,7 +196,7 @@
                             android:layout_height="wrap_content"
                             android:text="dd/MM/yyyy  (e.g. 01/01/2025)"
                             android:textSize="14sp"
-                            android:textColor="#454545"
+                            android:textColor="@color/colorTextPrimary"
                             android:buttonTint="#3EE594"
                             android:layout_marginBottom="8dp" />
 
@@ -170,7 +206,7 @@
                             android:layout_height="wrap_content"
                             android:text="MM/dd/yyyy  (e.g. 01/01/2025)"
                             android:textSize="14sp"
-                            android:textColor="#454545"
+                            android:textColor="@color/colorTextPrimary"
                             android:buttonTint="#3EE594" />
 
                     </RadioGroup>
@@ -182,6 +218,7 @@
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/colorSurface"
                 app:cardCornerRadius="12dp"
                 app:cardElevation="2dp">
 
@@ -198,7 +235,7 @@
                         android:layout_weight="1"
                         android:text="Enable Notifications"
                         android:textSize="15sp"
-                        android:textColor="#454545" />
+                        android:textColor="@color/colorTextPrimary" />
 
                     <Switch
                         android:id="@+id/swNotifications"

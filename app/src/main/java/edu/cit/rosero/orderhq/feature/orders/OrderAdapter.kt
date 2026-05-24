@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import edu.cit.rosero.orderhq.R
 import edu.cit.rosero.orderhq.core.model.Order
@@ -43,17 +44,20 @@ class OrderAdapter(
         holder.tvStatus.text = "Status: ${order.status}"
 
         val isHighlighted = position % 2 == 0
+        val ctx = holder.itemView.context
         holder.cardBackground.setBackgroundColor(
-            if (isHighlighted) Color.parseColor("#3EE594") else Color.WHITE
+            if (isHighlighted) Color.parseColor("#3EE594")
+            else ContextCompat.getColor(ctx, R.color.colorSurface)
         )
-        val textColor = if (isHighlighted) Color.WHITE else Color.parseColor("#454545")
+        val textColor = if (isHighlighted) Color.WHITE
+                        else ContextCompat.getColor(ctx, R.color.colorTextPrimary)
         holder.tvOrderName.setTextColor(textColor)
         holder.tvClientName.setTextColor(textColor)
         holder.tvAmount.setTextColor(textColor)
-        holder.tvDateOrdered.setTextColor(if (isHighlighted) Color.WHITE else Color.parseColor("#454545"))
-        holder.tvDateDeliver.setTextColor(if (isHighlighted) Color.WHITE else Color.parseColor("#454545"))
-        holder.tvStatus.setTextColor(if (isHighlighted) Color.WHITE else Color.parseColor("#454545"))
-        holder.tvRightButton.setColorFilter(if (isHighlighted) Color.WHITE else Color.parseColor("#454545"))
+        holder.tvDateOrdered.setTextColor(textColor)
+        holder.tvDateDeliver.setTextColor(textColor)
+        holder.tvStatus.setTextColor(textColor)
+        holder.tvRightButton.setColorFilter(textColor)
 
         holder.itemView.setOnClickListener { onItemClick(order) }
     }

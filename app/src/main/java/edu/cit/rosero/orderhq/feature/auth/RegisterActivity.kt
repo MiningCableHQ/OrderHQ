@@ -1,6 +1,6 @@
 package edu.cit.rosero.orderhq.feature.auth
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
@@ -15,7 +15,7 @@ import edu.cit.rosero.orderhq.app.clearError
 import edu.cit.rosero.orderhq.app.navigateTo
 import edu.cit.rosero.orderhq.app.showToast
 
-class RegisterActivity : Activity() {
+class RegisterActivity : AppCompatActivity() {
 
     private var isPasswordVisible = false
 

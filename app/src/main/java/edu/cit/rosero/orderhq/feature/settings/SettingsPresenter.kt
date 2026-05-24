@@ -18,6 +18,7 @@ class SettingsPresenter(
             dateFormat           = prefs.getDateFormat(),
             notificationsEnabled = prefs.isNotificationsEnabled()
         )
+        view?.showDarkModeEnabled(prefs.isDarkModeEnabled())
     }
 
     override fun onCurrencyChanged(symbol: String) {
@@ -30,6 +31,10 @@ class SettingsPresenter(
 
     override fun onNotificationsToggled(enabled: Boolean) {
         prefs.saveNotificationsEnabled(enabled)
+    }
+
+    override fun onDarkModeToggled(enabled: Boolean) {
+        prefs.saveDarkModeEnabled(enabled)
     }
 
     override fun detachView() {

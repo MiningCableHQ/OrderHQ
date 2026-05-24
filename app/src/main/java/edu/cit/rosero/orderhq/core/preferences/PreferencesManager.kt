@@ -23,6 +23,7 @@ class PreferencesManager private constructor(context: Context) {
         private const val KEY_CURRENCY_SYMBOL        = "currency_symbol"
         private const val KEY_DATE_FORMAT            = "date_format"
         private const val KEY_NOTIFICATIONS_ENABLED  = "notifications_enabled"
+        private const val KEY_DARK_MODE              = "dark_mode_enabled"
 
         @Volatile
         private var instance: PreferencesManager? = null
@@ -87,5 +88,12 @@ class PreferencesManager private constructor(context: Context) {
 
     fun saveNotificationsEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_NOTIFICATIONS_ENABLED, enabled).apply()
+    }
+
+    fun isDarkModeEnabled(): Boolean =
+        prefs.getBoolean(KEY_DARK_MODE, false)
+
+    fun saveDarkModeEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_DARK_MODE, enabled).apply()
     }
 }

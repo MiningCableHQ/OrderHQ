@@ -2,4 +2,15 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="colorBackground">#FAFAF2</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorTextPrimary">#454545</color>
+    <color name="colorTextDark">#333333</color>
+    <color name="colorTextSecondary">#555555</color>
+    <color name="colorTextMuted">#888888</color>
+    <color name="colorNavDefault">#808080</color>
+    <color name="colorNavUnselected">#454545</color>
+    <color name="colorDivider">#EEEEEE</color>
+    <color name="colorLogoPlaceholder">#B5B5B5</color>
+    <color name="colorInputOutline">#000000</color>
 </resources>
