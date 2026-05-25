@@ -11,4 +11,5 @@
     <color name="colorDivider">#3A3A3A</color>
     <color name="colorLogoPlaceholder">#888888</color>
     <color name="colorInputOutline">#888888</color>
+    <color name="colorGreen">#3EE594</color>
 </resources>

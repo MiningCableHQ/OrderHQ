@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Sort by"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:textColor="@color/colorTextPrimary"
+        android:layout_marginBottom="12dp"/>
+
+    <RadioGroup
+        android:id="@+id/rgSortField"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="4dp">
+
+        <RadioButton
+            android:id="@+id/rbNone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="0dp"
+            android:paddingVertical="8dp"
+            android:text="None (newest first)"
+            android:textSize="14sp"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/radio_button_tint"/>
+
+        <RadioButton
+            android:id="@+id/rbDateOrdered"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="0dp"
+            android:paddingVertical="8dp"
+            android:text="Date Ordered"
+            android:textSize="14sp"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/radio_button_tint"/>
+
+        <RadioButton
+            android:id="@+id/rbDateDeliver"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="0dp"
+            android:paddingVertical="8dp"
+            android:text="Date To Deliver"
+            android:textSize="14sp"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/radio_button_tint"/>
+
+        <RadioButton
+            android:id="@+id/rbAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="0dp"
+            android:paddingVertical="8dp"
+            android:text="Amount"
+            android:textSize="14sp"
+            android:textColor="@color/colorTextPrimary"
+            android:buttonTint="@color/radio_button_tint"/>
+
+    </RadioGroup>
+
+    <!-- Direction section — shown/hidden as one unit via directionSection id -->
+    <LinearLayout
+        android:id="@+id/directionSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/colorDivider"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Direction"
+            android:textStyle="bold"
+            android:textSize="15sp"
+            android:textColor="@color/colorTextPrimary"
+            android:layout_marginBottom="10dp"/>
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/toggleDirection"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:singleSelection="true"
+            app:selectionRequired="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAsc"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="0dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="Ascending ↑"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                android:textColor="@color/material_button_text"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDesc"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="0dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="Descending ↓"
+                android:textSize="13sp"
+                android:textAllCaps="false"
+                android:textColor="@color/material_button_text"/>
+
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    </LinearLayout>
+
+</LinearLayout>
