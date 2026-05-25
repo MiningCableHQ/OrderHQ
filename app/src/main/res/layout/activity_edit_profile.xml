@@ -265,6 +265,8 @@
                 android:layout_height="45dp"
                 android:layout_below="@id/confirmPasswordContainer"
                 android:layout_marginTop="24dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 android:background="@drawable/gradient_button"
                 android:text="Save Changes"
                 android:layout_centerHorizontal="true"

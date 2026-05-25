@@ -1,6 +1,5 @@
 package edu.cit.rosero.orderhq.feature.settings
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageButton
 import android.widget.RadioGroup
@@ -9,7 +8,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import edu.cit.rosero.orderhq.R
 import edu.cit.rosero.orderhq.app.OrderHQApp
-import edu.cit.rosero.orderhq.feature.auth.MainActivity
 
 class SettingsActivity : AppCompatActivity(), SettingsContract.View {
 
@@ -39,11 +37,7 @@ class SettingsActivity : AppCompatActivity(), SettingsContract.View {
                 if (isChecked) AppCompatDelegate.MODE_NIGHT_YES
                 else AppCompatDelegate.MODE_NIGHT_NO
             )
-            // Restart the whole app so every activity picks up the new theme
-            val intent = Intent(this, MainActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            }
-            startActivity(intent)
+            recreate() // Stay on this screen; back-stack activities pick up the new theme when revisited
         }
 
         // Currency RadioGroup

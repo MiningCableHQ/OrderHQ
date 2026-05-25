@@ -2,19 +2,30 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.OrderHQ" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="android:textAllCaps">false</item>
+        <item name="materialButtonStyle">@style/Widget.OrderHQ.Button</item>
         <item name="android:windowBackground">@color/colorBackground</item>
         <item name="colorSurface">@color/colorSurface</item>
         <item name="android:colorBackground">@color/colorBackground</item>
         <item name="colorPrimary">@color/colorGreen</item>
+        <item name="colorAccent">#3EE594</item>
         <item name="android:statusBarColor">@color/colorGreen</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.OrderHQ" parent="Base.Theme.OrderHQ" />
 
+    <!-- Zero-inset button style: overrides MaterialButton's default 6dp top/bottom insets
+         so custom background drawables (gradient_button, outline_gradient_button) render
+         at the full declared button height without the corners being clipped. -->
+    <style name="Widget.OrderHQ.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
     <!-- Dialog theme with green accent for Filter / Sort dialogs -->
     <style name="Theme.OrderHQ.Dialog" parent="Theme.MaterialComponents.DayNight.Dialog">
         <item name="colorControlActivated">@color/colorGreen</item>
         <item name="colorPrimary">@color/colorGreen</item>
     </style>
+
 </resources>

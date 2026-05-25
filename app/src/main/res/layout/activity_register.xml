@@ -218,6 +218,8 @@
                 android:layout_height="45dp"
                 android:layout_below="@+id/passwordContainer"
                 android:layout_marginTop="49dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 android:background="@drawable/gradient_button"
                 android:text="Register"
                 android:layout_centerHorizontal="true"
@@ -237,6 +239,8 @@
                 android:paddingRight="24dp"
                 android:layout_marginTop="15dp"
                 android:layout_below="@+id/btnRegister"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 android:background="@drawable/outline_gradient_button"
                 android:textColor="#3EE594"/>
 

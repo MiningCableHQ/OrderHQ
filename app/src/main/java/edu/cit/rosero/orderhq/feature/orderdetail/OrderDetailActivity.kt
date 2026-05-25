@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import edu.cit.rosero.orderhq.OrderDetailContract
 import edu.cit.rosero.orderhq.OrderDetailPresenter
@@ -38,6 +39,7 @@ class OrderDetailActivity : AppCompatActivity(), OrderDetailContract.View {
         findViewById<Button>(R.id.btnAccept).setOnClickListener  { presenter.onAcceptClicked()  }
         findViewById<Button>(R.id.btnDeliver).setOnClickListener { presenter.onDeliverClicked() }
         findViewById<Button>(R.id.btnPaid).setOnClickListener    { presenter.onPaidClicked()    }
+        findViewById<ImageButton>(R.id.btnDelete).setOnClickListener { presenter.onDeleteClicked() }
     }
 
     override fun onDestroy() {
@@ -63,6 +65,15 @@ class OrderDetailActivity : AppCompatActivity(), OrderDetailContract.View {
 
     override fun showStatusUpdated(message: String) {
         showToast(message)
+    }
+
+    override fun showDeleteConfirmation() {
+        AlertDialog.Builder(this)
+            .setTitle("Delete Order")
+            .setMessage("Are you sure you want to delete this order? This cannot be undone.")
+            .setPositiveButton("Delete") { _, _ -> presenter.onDeleteConfirmed() }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 
     override fun close() {
