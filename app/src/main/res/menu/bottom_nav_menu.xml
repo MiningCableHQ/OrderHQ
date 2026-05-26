@@ -7,7 +7,7 @@
     <item android:title="Orders"
         android:id="@+id/orders"
         android:icon="@drawable/ic_order" />
-    <item android:title="Create Order"
+    <item android:title="Create"
         android:id="@+id/createOrder"
         android:icon="@drawable/ic_create_order" />
     <item android:title="History"

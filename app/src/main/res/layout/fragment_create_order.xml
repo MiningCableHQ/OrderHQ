@@ -34,85 +34,73 @@
 
             <TextView android:text="Order Name" android:textStyle="bold"
                 android:textSize="15sp" android:textColor="@color/colorTextDark"
-                android:layout_width="370dp" android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"/>
             <EditText android:id="@+id/etOrderName"
-                android:layout_width="370dp" android:layout_height="45dp"
+                android:layout_width="match_parent" android:layout_height="45dp"
                 android:hint="Order Name" android:textColorHint="#80A0A0A0"
                 android:background="@drawable/edittext_outline"
                 android:paddingStart="16dp" android:paddingEnd="16dp"
-                android:layout_marginBottom="14dp"
-                android:layout_gravity="center"/>
+                android:layout_marginBottom="14dp" />
 
             <TextView android:text="Client Name" android:textStyle="bold"
                 android:textSize="15sp" android:textColor="@color/colorTextDark"
-                android:layout_width="370dp" android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"/>
             <EditText android:id="@+id/etClientName"
-                android:layout_width="370dp" android:layout_height="45dp"
+                android:layout_width="match_parent" android:layout_height="45dp"
                 android:hint="Client Name" android:textColorHint="#80A0A0A0"
                 android:background="@drawable/edittext_outline"
                 android:paddingStart="16dp" android:paddingEnd="16dp"
-                android:layout_marginBottom="14dp"
-                android:layout_gravity="center"/>
+                android:layout_marginBottom="14dp" />
 
             <TextView android:text="Date Ordered" android:textStyle="bold"
                 android:textSize="15sp" android:textColor="@color/colorTextDark"
-                android:layout_width="370dp" android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"/>
             <EditText android:id="@+id/etDateOrdered"
-                android:layout_width="370dp" android:layout_height="45dp"
+                android:layout_width="match_parent" android:layout_height="45dp"
                 android:hint="Date Ordered" android:textColorHint="#80A0A0A0"
                 android:background="@drawable/edittext_outline"
                 android:paddingStart="16dp" android:paddingEnd="16dp"
                 android:layout_marginBottom="14dp"
-                android:layout_gravity="center"
                 android:focusable="false" android:clickable="true"/>
 
             <TextView android:text="Date To Be Delivered" android:textStyle="bold"
                 android:textSize="15sp" android:textColor="@color/colorTextDark"
-                android:layout_width="370dp" android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"/>
             <EditText android:id="@+id/etDateDeliver"
-                android:layout_width="370dp" android:layout_height="45dp"
+                android:layout_width="match_parent" android:layout_height="45dp"
                 android:hint="Date To Be Delivered" android:textColorHint="#80A0A0A0"
                 android:background="@drawable/edittext_outline"
                 android:paddingStart="16dp" android:paddingEnd="16dp"
                 android:layout_marginBottom="14dp"
-                android:layout_gravity="center"
                 android:focusable="false" android:clickable="true"/>
 
             <TextView android:text="Amount" android:textStyle="bold"
                 android:textSize="15sp" android:textColor="@color/colorTextDark"
-                android:layout_width="370dp" android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"/>
             <EditText android:id="@+id/etAmount"
-                android:layout_width="370dp" android:layout_height="45dp"
+                android:layout_width="match_parent" android:layout_height="45dp"
                 android:hint="Amount" android:textColorHint="#80A0A0A0"
                 android:inputType="numberDecimal"
                 android:background="@drawable/edittext_outline"
                 android:paddingStart="16dp" android:paddingEnd="16dp"
-                android:layout_marginBottom="14dp"
-                android:layout_gravity="center"/>
+                android:layout_marginBottom="14dp" />
 
             <TextView android:text="Note (Optional)" android:textStyle="bold"
                 android:textSize="15sp" android:textColor="@color/colorTextDark"
-                android:layout_width="370dp" android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginBottom="6dp"/>
             <EditText android:id="@+id/etNote"
-                android:layout_width="370dp" android:layout_height="100dp"
+                android:layout_width="match_parent" android:layout_height="100dp"
                 android:hint="Optional" android:textColorHint="#80A0A0A0"
                 android:background="@drawable/edittext_outline"
                 android:paddingStart="16dp" android:paddingEnd="16dp"
                 android:gravity="top"
-                android:layout_marginBottom="24dp"
-                android:layout_gravity="center"/>
+                android:layout_marginBottom="24dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
