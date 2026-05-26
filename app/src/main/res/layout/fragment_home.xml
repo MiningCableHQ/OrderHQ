@@ -45,11 +45,12 @@
             android:orientation="vertical">
 
             <GridLayout
-                android:layout_width="match_parent"
+                android:layout_width="380dp"
                 android:layout_height="wrap_content"
                 android:columnCount="2"
                 android:rowCount="2"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="16dp"
+                android:layout_gravity="center">
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="0dp"
@@ -216,11 +217,13 @@
 
             <!-- Revenue Cards -->
             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
+                android:layout_width="370dp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
+                android:layout_gravity="center"
                 xmlns:app="http://schemas.android.com/apk/res-auto"
                 app:cardCornerRadius="12dp" app:cardElevation="2dp">
+
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="vertical" android:padding="16dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -240,11 +243,13 @@
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
+                android:layout_width="370dp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
+                android:layout_gravity="center"
                 xmlns:app="http://schemas.android.com/apk/res-auto"
                 app:cardCornerRadius="12dp" app:cardElevation="2dp">
+
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="vertical" android:padding="16dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -264,11 +269,13 @@
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
+                android:layout_width="370dp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
+                android:layout_gravity="center"
                 xmlns:app="http://schemas.android.com/apk/res-auto"
                 app:cardCornerRadius="12dp" app:cardElevation="2dp">
+
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="vertical" android:padding="16dp">
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
