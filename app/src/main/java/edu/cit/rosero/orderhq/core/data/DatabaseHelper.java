@@ -244,6 +244,26 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     /**
+     * Updates all editable fields of an order. Status and USER_ID are unchanged.
+     * Returns true if the update succeeded.
+     */
+    public boolean updateOrder(int orderId, String orderName, String clientName,
+                                String dateOrdered, String dateToDeliver,
+                                double amount, String note) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("ORDER_NAME",      orderName);
+        cv.put("CLIENT_NAME",     clientName);
+        cv.put("DATE_ORDERED",    dateOrdered);
+        cv.put("DATE_TO_DELIVER", dateToDeliver);
+        cv.put("AMOUNT",          amount);
+        cv.put("NOTE",            note);
+        int rows = db.update("orders_table", cv, "ORDER_ID = ?",
+                             new String[]{String.valueOf(orderId)});
+        return rows > 0;
+    }
+
+    /**
      * Deletes an order by its primary key. Returns true if a row was removed.
      */
     public boolean deleteOrder(int orderId) {

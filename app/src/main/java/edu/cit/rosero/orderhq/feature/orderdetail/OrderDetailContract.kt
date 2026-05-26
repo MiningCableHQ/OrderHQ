@@ -13,7 +13,16 @@ interface OrderDetailContract {
             note: String
         )
         fun showStatusUpdated(message: String)
-        fun showDeleteConfirmation()
+        fun navigateToEditOrder(
+            orderId: Int,
+            orderName: String,
+            clientName: String,
+            dateOrdered: String,
+            dateDeliver: String,
+            amount: Double,
+            status: String,
+            note: String
+        )
         fun close()
     }
 
@@ -31,8 +40,7 @@ interface OrderDetailContract {
         fun onAcceptClicked()
         fun onDeliverClicked()
         fun onPaidClicked()
-        fun onDeleteClicked()
-        fun onDeleteConfirmed()
+        fun onEditClicked()
         fun detachView()
     }
 }

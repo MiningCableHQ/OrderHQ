@@ -38,6 +38,24 @@
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical" android:padding="20dp">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="end"
+                android:layout_marginBottom="4dp">
+
+                <ImageButton android:id="@+id/btnEdit"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_editorder"
+                    android:scaleType="fitCenter"
+                    android:background="@drawable/gradient_button"
+                    android:tint="#FFFF"
+                    android:contentDescription="Edit order"/>
+            </LinearLayout>
+
             <TextView android:id="@+id/tvDetailOrderName"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:textSize="18sp" android:textStyle="bold" android:textColor="@color/colorTextDark"
@@ -62,22 +80,6 @@
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:textSize="14sp" android:textColor="@color/colorTextMuted"/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="end"
-                android:layout_marginTop="12dp">
-
-                <ImageButton android:id="@+id/btnDelete"
-                    android:layout_width="35dp"
-                    android:layout_height="35dp"
-                    android:padding="8dp"
-                    android:src="@drawable/ic_delete"
-                    android:scaleType="fitCenter"
-                    android:background="@drawable/gradient_button_danger"
-                    android:contentDescription="Delete order"/>
-            </LinearLayout>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
@@ -101,8 +103,8 @@
         <Button android:id="@+id/btnPaid"
             android:layout_width="0dp" android:layout_height="42dp" android:layout_weight="1"
             android:insetTop="0dp" android:insetBottom="0dp"
-            android:text="Paid" android:textColor="#FFFFFF"
-            android:background="@drawable/gradient_button"/>
+            android:text="Paid" android:textColor="#3EE594"
+            android:background="@drawable/outline_gradient_button"/>
     </LinearLayout>
 
 

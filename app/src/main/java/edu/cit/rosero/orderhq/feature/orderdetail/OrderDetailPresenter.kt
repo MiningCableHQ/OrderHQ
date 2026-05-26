@@ -7,7 +7,15 @@ class OrderDetailPresenter(
 ) : OrderDetailContract.Presenter {
 
     private var view: OrderDetailContract.View? = null
+
     private var orderId: Int = -1
+    private var orderName: String = ""
+    private var clientName: String = ""
+    private var dateOrdered: String = ""
+    private var dateDeliver: String = ""
+    private var amount: Double = 0.0
+    private var status: String = ""
+    private var note: String = ""
 
     fun attachView(view: OrderDetailContract.View) {
         this.view = view
@@ -19,6 +27,13 @@ class OrderDetailPresenter(
         amount: Double, status: String, note: String
     ) {
         this.orderId = orderId
+        this.orderName = orderName
+        this.clientName = clientName
+        this.dateOrdered = dateOrdered
+        this.dateDeliver = dateDeliver
+        this.amount = amount
+        this.status = status
+        this.note = note
         view?.displayOrder(orderName, clientName, dateOrdered, dateDeliver, amount, status, note)
     }
 
@@ -28,14 +43,10 @@ class OrderDetailPresenter(
 
     override fun onPaidClicked() = updateStatus("Paid", "Marked as Paid")
 
-    override fun onDeleteClicked() {
-        view?.showDeleteConfirmation()
-    }
-
-    override fun onDeleteConfirmed() {
-        database.deleteOrder(orderId)
-        view?.showStatusUpdated("Order deleted")
-        view?.close()
+    override fun onEditClicked() {
+        view?.navigateToEditOrder(
+            orderId, orderName, clientName, dateOrdered, dateDeliver, amount, status, note
+        )
     }
 
     private fun updateStatus(newStatus: String, message: String) {

@@ -1,10 +1,11 @@
 package edu.cit.rosero.orderhq.feature.orderdetail
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import edu.cit.rosero.orderhq.OrderDetailContract
 import edu.cit.rosero.orderhq.OrderDetailPresenter
@@ -15,6 +16,32 @@ import edu.cit.rosero.orderhq.app.showToast
 class OrderDetailActivity : AppCompatActivity(), OrderDetailContract.View {
 
     private lateinit var presenter: OrderDetailPresenter
+
+    private val editOrderLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        when (result.resultCode) {
+            RESULT_OK -> {
+                // Order was updated — refresh the display with the new data
+                result.data?.let { data ->
+                    presenter.loadOrder(
+                        orderId     = data.getIntExtra("ORDER_ID", -1),
+                        orderName   = data.getStringExtra("ORDER_NAME")   ?: "",
+                        clientName  = data.getStringExtra("CLIENT_NAME")  ?: "",
+                        dateOrdered = data.getStringExtra("DATE_ORDERED") ?: "",
+                        dateDeliver = data.getStringExtra("DATE_DELIVER") ?: "",
+                        amount      = data.getDoubleExtra("AMOUNT", 0.0),
+                        status      = data.getStringExtra("STATUS")       ?: "",
+                        note        = data.getStringExtra("NOTE")         ?: ""
+                    )
+                }
+            }
+            EditOrderActivity.RESULT_DELETED -> {
+                // Order was deleted — close this screen too
+                finish()
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,7 +66,7 @@ class OrderDetailActivity : AppCompatActivity(), OrderDetailContract.View {
         findViewById<Button>(R.id.btnAccept).setOnClickListener  { presenter.onAcceptClicked()  }
         findViewById<Button>(R.id.btnDeliver).setOnClickListener { presenter.onDeliverClicked() }
         findViewById<Button>(R.id.btnPaid).setOnClickListener    { presenter.onPaidClicked()    }
-        findViewById<ImageButton>(R.id.btnDelete).setOnClickListener { presenter.onDeleteClicked() }
+        findViewById<ImageButton>(R.id.btnEdit).setOnClickListener { presenter.onEditClicked() }
     }
 
     override fun onDestroy() {
@@ -67,13 +94,22 @@ class OrderDetailActivity : AppCompatActivity(), OrderDetailContract.View {
         showToast(message)
     }
 
-    override fun showDeleteConfirmation() {
-        AlertDialog.Builder(this)
-            .setTitle("Delete Order")
-            .setMessage("Are you sure you want to delete this order? This cannot be undone.")
-            .setPositiveButton("Delete") { _, _ -> presenter.onDeleteConfirmed() }
-            .setNegativeButton("Cancel", null)
-            .show()
+    override fun navigateToEditOrder(
+        orderId: Int, orderName: String, clientName: String,
+        dateOrdered: String, dateDeliver: String,
+        amount: Double, status: String, note: String
+    ) {
+        val intent = Intent(this, EditOrderActivity::class.java).apply {
+            putExtra("ORDER_ID",     orderId)
+            putExtra("ORDER_NAME",   orderName)
+            putExtra("CLIENT_NAME",  clientName)
+            putExtra("DATE_ORDERED", dateOrdered)
+            putExtra("DATE_DELIVER", dateDeliver)
+            putExtra("AMOUNT",       amount)
+            putExtra("STATUS",       status)
+            putExtra("NOTE",         note)
+        }
+        editOrderLauncher.launch(intent)
     }
 
     override fun close() {
