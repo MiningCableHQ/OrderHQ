@@ -1,19 +1,21 @@
 package edu.cit.rosero.orderhq.feature.settings
 
-import android.app.Activity
 import android.os.Bundle
 import android.widget.ImageButton
 import android.widget.RadioGroup
 import android.widget.Switch
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import edu.cit.rosero.orderhq.R
 import edu.cit.rosero.orderhq.app.OrderHQApp
 
-class SettingsActivity : Activity(), SettingsContract.View {
+class SettingsActivity : AppCompatActivity(), SettingsContract.View {
 
     private lateinit var presenter: SettingsPresenter
+    private lateinit var swDarkMode: Switch
 
-    // Track whether we are programmatically setting radio buttons so we don't
-    // fire the change listener during initial load
+    // Track whether we are programmatically setting radio buttons / switches so we don't
+    // fire the change listeners during initial load
     private var isInitializing = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -25,6 +27,18 @@ class SettingsActivity : Activity(), SettingsContract.View {
 
         // Back button
         findViewById<ImageButton>(R.id.btnBack).setOnClickListener { finish() }
+
+        // Dark Mode Switch
+        swDarkMode = findViewById(R.id.swDarkMode)
+        swDarkMode.setOnCheckedChangeListener { _, isChecked ->
+            if (isInitializing) return@setOnCheckedChangeListener
+            presenter.onDarkModeToggled(isChecked)
+            AppCompatDelegate.setDefaultNightMode(
+                if (isChecked) AppCompatDelegate.MODE_NIGHT_YES
+                else AppCompatDelegate.MODE_NIGHT_NO
+            )
+            recreate() // Stay on this screen; back-stack activities pick up the new theme when revisited
+        }
 
         // Currency RadioGroup
         val rgCurrency = findViewById<RadioGroup>(R.id.rgCurrency)
@@ -88,6 +102,12 @@ class SettingsActivity : Activity(), SettingsContract.View {
         // Set notifications toggle
         findViewById<Switch>(R.id.swNotifications).isChecked = notificationsEnabled
 
+        isInitializing = false
+    }
+
+    override fun showDarkModeEnabled(enabled: Boolean) {
+        isInitializing = true
+        swDarkMode.isChecked = enabled
         isInitializing = false
     }
 

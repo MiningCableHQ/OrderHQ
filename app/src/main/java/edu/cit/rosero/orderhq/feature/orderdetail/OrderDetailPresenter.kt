@@ -28,6 +28,16 @@ class OrderDetailPresenter(
 
     override fun onPaidClicked() = updateStatus("Paid", "Marked as Paid")
 
+    override fun onDeleteClicked() {
+        view?.showDeleteConfirmation()
+    }
+
+    override fun onDeleteConfirmed() {
+        database.deleteOrder(orderId)
+        view?.showStatusUpdated("Order deleted")
+        view?.close()
+    }
+
     private fun updateStatus(newStatus: String, message: String) {
         database.updateOrderStatus(orderId, newStatus)
         view?.showStatusUpdated(message)

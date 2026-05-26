@@ -30,18 +30,18 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textStyle="bold"
-            android:textColor="#333333"
+            android:textColor="@color/colorTextDark"
             android:textSize="14sp"/>
         <TextView android:id="@+id/tvNotifSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#777777"
+            android:textColor="@color/colorTextMuted"
             android:textSize="12sp"/>
     </LinearLayout>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#E0E0E0"
+        android:background="@color/colorDivider"
         android:layout_marginTop="4dp"/>
 </LinearLayout>

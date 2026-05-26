@@ -243,6 +243,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return rows > 0;
     }
 
+    /**
+     * Deletes an order by its primary key. Returns true if a row was removed.
+     */
+    public boolean deleteOrder(int orderId) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int rows = db.delete("orders_table", "ORDER_ID = ?",
+                             new String[]{String.valueOf(orderId)});
+        return rows > 0;
+    }
+
     // -------------------------------------------------------------------------
     // Private helpers
     // -------------------------------------------------------------------------

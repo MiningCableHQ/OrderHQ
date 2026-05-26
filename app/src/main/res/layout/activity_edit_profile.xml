@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAFAF2">
+    android:background="@color/colorBackground">
 
     <ImageButton
         android:id="@+id/btnBack"
@@ -49,7 +49,7 @@
                 android:layout_alignStart="@id/etEditFirstName"
                 android:text="Name"
                 android:textSize="20sp"
-                android:textColor="#454545"
+                android:textColor="@color/colorTextPrimary"
                 android:textStyle="bold" />
 
             <EditText
@@ -94,7 +94,7 @@
                 android:layout_marginBottom="12dp"
                 android:text="Email Address"
                 android:textSize="20sp"
-                android:textColor="#454545"
+                android:textColor="@color/colorTextPrimary"
                 android:textStyle="bold" />
 
             <!-- Email shown as read-only (non-editable) -->
@@ -127,7 +127,7 @@
                 android:layout_marginBottom="12dp"
                 android:text="Mobile Number"
                 android:textSize="20sp"
-                android:textColor="#454545"
+                android:textColor="@color/colorTextPrimary"
                 android:textStyle="bold" />
 
             <EditText
@@ -156,7 +156,7 @@
                 android:layout_marginBottom="12dp"
                 android:text="Business Name"
                 android:textSize="20sp"
-                android:textColor="#454545"
+                android:textColor="@color/colorTextPrimary"
                 android:textStyle="bold" />
 
             <EditText
@@ -184,7 +184,7 @@
                 android:layout_marginTop="10dp"
                 android:text="Change Password (optional)"
                 android:textSize="20sp"
-                android:textColor="#454545"
+                android:textColor="@color/colorTextPrimary"
                 android:textStyle="bold" />
 
             <RelativeLayout
@@ -265,6 +265,8 @@
                 android:layout_height="45dp"
                 android:layout_below="@id/confirmPasswordContainer"
                 android:layout_marginTop="24dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
                 android:background="@drawable/gradient_button"
                 android:text="Save Changes"
                 android:layout_centerHorizontal="true"
