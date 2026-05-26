@@ -5,22 +5,20 @@
     android:layout_height="match_parent"
     android:background="@color/colorBackground">
 
-    <TextView
-        android:id="@+id/textLogo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="[Insert Logo]"
-        android:textColor="@color/colorLogoPlaceholder"
-        android:textSize="28sp"
-        android:textStyle="bold"
+    <ImageView
+        android:id="@+id/imageLogo"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:scaleType="fitCenter"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="150dp"/>
+        android:src="@drawable/ic_shoppingcart"
+        android:layout_marginTop="120dp"/>
 
     <Button
         android:id="@+id/btnSignin"
         android:layout_width="325dp"
         android:layout_height="45dp"
-        android:layout_below="@+id/textLogo"
+        android:layout_below="@+id/imageLogo"
         android:layout_marginTop="180dp"
         android:background="@drawable/gradient_button"
         android:text="Sign In"
