@@ -9,7 +9,9 @@ interface EditOrderContract {
             dateOrdered: String,
             dateDeliver: String,
             amount: Double,
-            note: String
+            note: String,
+            contactNumber: String,
+            deliveryAddress: String
         )
         fun showValidationError(message: String)
         fun showDeleteConfirmation()
@@ -26,7 +28,9 @@ interface EditOrderContract {
             dateDeliver: String,
             amount: Double,
             status: String,
-            note: String
+            note: String,
+            contactNumber: String,
+            deliveryAddress: String
         )
         fun saveOrder(
             orderName: String,
@@ -34,7 +38,9 @@ interface EditOrderContract {
             dateOrdered: String,
             dateDeliver: String,
             amountStr: String,
-            note: String
+            note: String,
+            contactNumber: String,
+            deliveryAddress: String
         )
         fun onDeleteClicked()
         fun onDeleteConfirmed()

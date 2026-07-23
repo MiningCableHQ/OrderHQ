@@ -23,11 +23,13 @@ class EditOrderPresenter(
         dateDeliver: String,
         amount: Double,
         status: String,
-        note: String
+        note: String,
+        contactNumber: String,
+        deliveryAddress: String
     ) {
         this.orderId = orderId
         this.currentStatus = status
-        view?.populateForm(orderName, clientName, dateOrdered, dateDeliver, amount, note)
+        view?.populateForm(orderName, clientName, dateOrdered, dateDeliver, amount, note, contactNumber, deliveryAddress)
     }
 
     override fun saveOrder(
@@ -36,7 +38,9 @@ class EditOrderPresenter(
         dateOrdered: String,
         dateDeliver: String,
         amountStr: String,
-        note: String
+        note: String,
+        contactNumber: String,
+        deliveryAddress: String
     ) {
         if (orderName.isEmpty() || clientName.isEmpty() ||
             dateOrdered.isEmpty() || dateDeliver.isEmpty() || amountStr.isEmpty()) {
@@ -46,7 +50,7 @@ class EditOrderPresenter(
 
         val amount = amountStr.toDoubleOrNull() ?: 0.0
         val success = database.updateOrder(
-            orderId, orderName, clientName, dateOrdered, dateDeliver, amount, note
+            orderId, orderName, clientName, dateOrdered, dateDeliver, amount, note, contactNumber, deliveryAddress
         )
 
         if (success) {

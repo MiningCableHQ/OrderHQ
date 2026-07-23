@@ -15,15 +15,17 @@ class CreateOrderPresenter(
     }
 
     override fun saveOrder(
-        orderName: String,
         clientName: String,
+        contactNumber: String,
+        deliveryAddress: String,
+        orderName: String,
+        amountStr: String,
         dateOrdered: String,
         dateDeliver: String,
-        amountStr: String,
         note: String
     ) {
         if (orderName.isEmpty() || clientName.isEmpty() ||
-            dateOrdered.isEmpty() || dateDeliver.isEmpty() || amountStr.isEmpty()) {
+            dateOrdered.isEmpty() || dateDeliver.isEmpty() || amountStr.isEmpty() || contactNumber.isEmpty() || deliveryAddress.isEmpty()) {
             view?.showValidationError("Please fill all required fields")
             return
         }
@@ -31,7 +33,7 @@ class CreateOrderPresenter(
         val amount = amountStr.toDoubleOrNull() ?: 0.0
         val userId = prefs.getLoggedInUserId()
         val success = database.insertOrder(
-            userId, orderName, clientName, dateOrdered, dateDeliver, amount, note, "Pending"
+            userId, orderName, clientName, dateOrdered, dateDeliver, amount, note, "Pending", contactNumber, deliveryAddress
         )
 
         if (success) {

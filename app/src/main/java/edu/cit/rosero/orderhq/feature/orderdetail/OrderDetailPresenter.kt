@@ -16,6 +16,8 @@ class OrderDetailPresenter(
     private var amount: Double = 0.0
     private var status: String = ""
     private var note: String = ""
+    private var contactNumber: String = ""
+    private var deliveryAddress: String = ""
 
     fun attachView(view: OrderDetailContract.View) {
         this.view = view
@@ -24,7 +26,7 @@ class OrderDetailPresenter(
     override fun loadOrder(
         orderId: Int, orderName: String, clientName: String,
         dateOrdered: String, dateDeliver: String,
-        amount: Double, status: String, note: String
+        amount: Double, status: String, note: String, contactNumber: String, deliveryAddress: String
     ) {
         this.orderId = orderId
         this.orderName = orderName
@@ -34,7 +36,9 @@ class OrderDetailPresenter(
         this.amount = amount
         this.status = status
         this.note = note
-        view?.displayOrder(orderName, clientName, dateOrdered, dateDeliver, amount, status, note)
+        this.contactNumber = contactNumber
+        this.deliveryAddress = deliveryAddress
+        view?.displayOrder(orderName, clientName, dateOrdered, dateDeliver, amount, status, note, contactNumber, deliveryAddress)
     }
 
     override fun onAcceptClicked() = updateStatus("Accepted", "Order Accepted")
@@ -45,7 +49,7 @@ class OrderDetailPresenter(
 
     override fun onEditClicked() {
         view?.navigateToEditOrder(
-            orderId, orderName, clientName, dateOrdered, dateDeliver, amount, status, note
+            orderId, orderName, clientName, dateOrdered, dateDeliver, amount, status, note, contactNumber, deliveryAddress
         )
     }
 

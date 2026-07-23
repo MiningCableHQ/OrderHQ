@@ -108,6 +108,8 @@ class OrdersFragment : Fragment(), OrdersContract.View {
             putExtra("AMOUNT",        order.amount)
             putExtra("STATUS",        order.status)
             putExtra("NOTE",          order.note)
+            putExtra("CONTACT_NUMBER", order.contactNumber)
+            putExtra("DELIVERY_ADDRESS", order.deliveryAddress)
         }
     }
 

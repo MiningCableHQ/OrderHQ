@@ -29,6 +29,8 @@ class EditOrderActivity : AppCompatActivity(), EditOrderContract.View {
     private lateinit var etDateDeliver: EditText
     private lateinit var etAmount: EditText
     private lateinit var etNote: EditText
+    private lateinit var etContactNumber: EditText
+    private lateinit var etDeliveryAddress: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,6 +42,8 @@ class EditOrderActivity : AppCompatActivity(), EditOrderContract.View {
         etDateDeliver = findViewById(R.id.etDateDeliver)
         etAmount      = findViewById(R.id.etAmount)
         etNote        = findViewById(R.id.etNote)
+        etContactNumber = findViewById(R.id.etContactNumber)
+        etDeliveryAddress = findViewById(R.id.etDeliveryAddress)
 
         presenter = EditOrderPresenter(OrderHQApp.instance.database)
         presenter.attachView(this)
@@ -58,7 +62,9 @@ class EditOrderActivity : AppCompatActivity(), EditOrderContract.View {
                 etDateOrdered.text.toString().trim(),
                 etDateDeliver.text.toString().trim(),
                 etAmount.text.toString().trim(),
-                etNote.text.toString().trim()
+                etNote.text.toString().trim(),
+                etContactNumber.text.toString().trim(),
+                etDeliveryAddress.text.toString().trim()
             )
         }
 
@@ -70,7 +76,9 @@ class EditOrderActivity : AppCompatActivity(), EditOrderContract.View {
             dateDeliver = intent.getStringExtra("DATE_DELIVER") ?: "",
             amount      = intent.getDoubleExtra("AMOUNT", 0.0),
             status      = intent.getStringExtra("STATUS")       ?: "",
-            note        = intent.getStringExtra("NOTE")         ?: ""
+            note        = intent.getStringExtra("NOTE")         ?: "",
+            contactNumber = intent.getStringExtra("CONTACT_NUMBER") ?: "",
+            deliveryAddress = intent.getStringExtra("DELIVERY_ADDRESS") ?: ""
         )
     }
 
@@ -87,7 +95,9 @@ class EditOrderActivity : AppCompatActivity(), EditOrderContract.View {
         dateOrdered: String,
         dateDeliver: String,
         amount: Double,
-        note: String
+        note: String,
+        contactNumber: String,
+        deliveryAddress: String
     ) {
         etOrderName.setText(orderName)
         etClientName.setText(clientName)
@@ -95,6 +105,8 @@ class EditOrderActivity : AppCompatActivity(), EditOrderContract.View {
         etDateDeliver.setText(dateDeliver)
         etAmount.setText(if (amount == 0.0) "" else amount.toString())
         etNote.setText(note)
+        etContactNumber.setText(contactNumber)
+        etDeliveryAddress.setText(deliveryAddress)
     }
 
     override fun showValidationError(message: String) {
@@ -121,6 +133,8 @@ class EditOrderActivity : AppCompatActivity(), EditOrderContract.View {
             putExtra("AMOUNT",       etAmount.text.toString().trim().toDoubleOrNull() ?: 0.0)
             putExtra("STATUS",       intent.getStringExtra("STATUS") ?: "")
             putExtra("NOTE",         etNote.text.toString().trim())
+            putExtra("CONTACT_NUMBER", etContactNumber.text.toString().trim())
+            putExtra("DELIVERY_ADDRESS", etDeliveryAddress.text.toString().trim())
         }
         setResult(RESULT_OK, resultData)
         finish()

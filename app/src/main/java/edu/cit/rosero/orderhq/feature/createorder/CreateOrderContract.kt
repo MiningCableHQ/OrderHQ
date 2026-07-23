@@ -11,11 +11,13 @@ interface CreateOrderContract {
 
     interface Presenter {
         fun saveOrder(
-            orderName: String,
             clientName: String,
+            contactNumber: String,
+            deliveryAddress: String,
+            orderName: String,
+            amountStr: String,
             dateOrdered: String,
             dateDeliver: String,
-            amountStr: String,
             note: String
         )
         fun detachView()

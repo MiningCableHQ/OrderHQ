@@ -23,6 +23,8 @@ class CreateOrderFragment : Fragment(), CreateOrderContract.View {
     private lateinit var etDateOrdered: EditText
     private lateinit var etDateDeliver: EditText
     private lateinit var etAmount: EditText
+    private lateinit var etContactNumber: EditText
+    private lateinit var etDeliveryAddress: EditText
     private lateinit var etNote: EditText
 
     override fun onCreateView(
@@ -37,6 +39,8 @@ class CreateOrderFragment : Fragment(), CreateOrderContract.View {
         etDateOrdered = view.findViewById(R.id.etDateOrdered)
         etDateDeliver = view.findViewById(R.id.etDateDeliver)
         etAmount      = view.findViewById(R.id.etAmount)
+        etContactNumber = view.findViewById(R.id.etContactNumber)
+        etDeliveryAddress = view.findViewById(R.id.etDeliveryAddress)
         etNote        = view.findViewById(R.id.etNote)
 
         presenter = CreateOrderPresenter(
@@ -52,11 +56,13 @@ class CreateOrderFragment : Fragment(), CreateOrderContract.View {
 
         view.findViewById<Button>(R.id.btnSave).setOnClickListener {
             presenter.saveOrder(
-                etOrderName.text.toString().trim(),
                 etClientName.text.toString().trim(),
+                etContactNumber.text.toString().trim(),
+                etDeliveryAddress.text.toString().trim(),
+                etOrderName.text.toString().trim(),
+                etAmount.text.toString().trim(),
                 etDateOrdered.text.toString().trim(),
                 etDateDeliver.text.toString().trim(),
-                etAmount.text.toString().trim(),
                 etNote.text.toString().trim()
             )
         }
@@ -80,6 +86,8 @@ class CreateOrderFragment : Fragment(), CreateOrderContract.View {
         etDateDeliver.text.clear()
         etAmount.text.clear()
         etNote.text.clear()
+        etContactNumber.text.clear()
+        etDeliveryAddress.text.clear()
     }
 
     // ── Helpers ──────────────────────────────────────────────────────────────
