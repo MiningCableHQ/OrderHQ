@@ -11,6 +11,11 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import edu.cit.rosero.orderhq.R
 import edu.cit.rosero.orderhq.core.model.Order
+import java.text.ParseException
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.concurrent.TimeUnit
 
 class OrderAdapter(
     private val orders: List<Order>,
@@ -43,14 +48,45 @@ class OrderAdapter(
         holder.tvDateDeliver.text = "Date To Be Delivered: ${order.dateToDeliver}"
         holder.tvStatus.text = "Status: ${order.status}"
 
+        // Parse the delivery date
+        val dateFormat = SimpleDateFormat("MMM dd, yyyy", Locale.US) // Adjust format as needed
+        val currentDate = Date()
+        val deliveryDate = try {
+            dateFormat.parse(order.dateToDeliver)
+        } catch (e: ParseException) {
+            // If parsing fails, use current date as fallback
+            currentDate
+        }
+
+        // Calculate days difference
+        val diffInMillis = deliveryDate.time - currentDate.time
+        val diffInDays = TimeUnit.MILLISECONDS.toDays(diffInMillis)
+
         val isHighlighted = position % 2 == 0
         val ctx = holder.itemView.context
-        holder.cardBackground.setBackgroundColor(
-            if (isHighlighted) Color.parseColor("#3EE594")
+        var backgroundColor: Int
+        var textColor: Int
+
+        // Check if delivery is late (beyond current date)
+        if (diffInDays < 0) {
+            // Late delivery - Red background
+            backgroundColor = Color.parseColor("#E7947F")
+        }
+        // Check if delivery is within 2 days (0, 1, or 2 days from now)
+        else if (diffInDays < 2) {
+            // Within 2 days - Yellow/Orange warning background
+            backgroundColor = Color.parseColor("#E9E976")
+        }
+        // Original alternating highlight logic
+        else {
+            val isHighlighted = position % 2 == 0
+            backgroundColor = if (isHighlighted) Color.parseColor("#3EE594")
             else ContextCompat.getColor(ctx, R.color.colorSurface)
-        )
-        val textColor = if (isHighlighted) Color.WHITE
-                        else ContextCompat.getColor(ctx, R.color.colorTextPrimary)
+        }
+        textColor = ContextCompat.getColor(ctx, R.color.colorTextPrimary)
+
+        //Apply colors
+        holder.cardBackground.setBackgroundColor(backgroundColor)
         holder.tvOrderName.setTextColor(textColor)
         holder.tvClientName.setTextColor(textColor)
         holder.tvAmount.setTextColor(textColor)
