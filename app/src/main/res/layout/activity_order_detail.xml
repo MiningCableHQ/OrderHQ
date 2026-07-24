@@ -56,26 +56,43 @@
                     android:contentDescription="Edit order"/>
             </LinearLayout>
 
-            <TextView android:id="@+id/tvDetailOrderName"
-                android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textSize="18sp" android:textStyle="bold" android:textColor="@color/colorTextDark"
-                android:layout_marginBottom="8dp"/>
+            <!-- Client Name -->
             <TextView android:id="@+id/tvDetailClient"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textSize="15sp" android:textColor="@color/colorTextSecondary" android:layout_marginBottom="6dp"/>
-            <TextView android:id="@+id/tvDetailDateOrdered"
+                android:textSize="18sp" android:textStyle="bold" android:textColor="@color/colorTextSecondary" android:layout_marginBottom="6dp"/>
+            <!-- Contact Number -->
+            <TextView android:id="@+id/tvDetailContactNumber"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textSize="14sp" android:textColor="@color/colorTextSecondary" android:layout_marginBottom="6dp"/>
-            <TextView android:id="@+id/tvDetailDateDeliver"
+                android:textSize="14sp" android:textColor="@color/colorTextDark"
+                android:layout_marginBottom="8dp"/>
+            <!-- Delivery Address -->
+            <TextView android:id="@+id/tvDetailDeliveryAddress"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textSize="14sp" android:textColor="@color/colorTextSecondary" android:layout_marginBottom="6dp"/>
+                android:textSize="14sp" android:textColor="@color/colorTextDark"
+                android:layout_marginBottom="8dp"/>
+            <!-- Order Name -->
+            <TextView android:id="@+id/tvDetailOrderName"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="14sp" android:textColor="@color/colorTextDark"
+                android:layout_marginBottom="8dp"/>
+            <!-- Amount -->
             <TextView android:id="@+id/tvDetailAmount"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:textSize="16sp" android:textStyle="bold" android:textColor="#3EE594"
                 android:layout_marginBottom="6dp"/>
+            <!-- Date Ordered -->
+            <TextView android:id="@+id/tvDetailDateOrdered"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="14sp" android:textColor="@color/colorTextSecondary" android:layout_marginBottom="6dp"/>
+            <!-- Date To Be Delivered -->
+            <TextView android:id="@+id/tvDetailDateDeliver"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textSize="14sp" android:textColor="@color/colorTextSecondary" android:layout_marginBottom="6dp"/>
+            <!-- Status -->
             <TextView android:id="@+id/tvDetailStatus"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:textSize="14sp" android:textColor="@color/colorTextMuted" android:layout_marginBottom="6dp"/>
+            <!-- Note -->
             <TextView android:id="@+id/tvDetailNote"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:textSize="14sp" android:textColor="@color/colorTextMuted"/>

@@ -18,6 +18,8 @@ import edu.cit.rosero.orderhq.R
 import edu.cit.rosero.orderhq.app.OrderHQApp
 import edu.cit.rosero.orderhq.app.navigateTo
 import edu.cit.rosero.orderhq.core.model.Order
+import edu.cit.rosero.orderhq.feature.history.HistoryActivity
+import edu.cit.rosero.orderhq.feature.history.HistoryFragment
 import edu.cit.rosero.orderhq.feature.notification.NotificationActivity
 import edu.cit.rosero.orderhq.feature.orderdetail.OrderDetailActivity
 import java.text.ParseException
@@ -54,7 +56,7 @@ class OrdersFragment : Fragment(), OrdersContract.View {
         )
         presenter.attachView(this)
 
-        view.findViewById<ImageButton>(R.id.btnNotification).setOnClickListener {
+        view.findViewById<ImageButton>(R.id.btnHistory).setOnClickListener {
             presenter.onNotificationClicked()
         }
 
@@ -108,11 +110,13 @@ class OrdersFragment : Fragment(), OrdersContract.View {
             putExtra("AMOUNT",        order.amount)
             putExtra("STATUS",        order.status)
             putExtra("NOTE",          order.note)
+            putExtra("CONTACT_NUMBER", order.contactNumber)
+            putExtra("DELIVERY_ADDRESS", order.deliveryAddress)
         }
     }
 
     override fun openNotifications() {
-        navigateTo<NotificationActivity>()
+        navigateTo<HistoryActivity>()
     }
 
     // ── Sort / Filter logic ──────────────────────────────────────────────────

@@ -68,12 +68,12 @@ class OrderAdapter(
         var textColor: Int
 
         // Check if delivery is late (beyond current date)
-        if (diffInDays < 0) {
+        if (diffInDays < 0 && !order.status.equals("Paid")) {
             // Late delivery - Red background
             backgroundColor = Color.parseColor("#E7947F")
         }
         // Check if delivery is within 2 days (0, 1, or 2 days from now)
-        else if (diffInDays < 2) {
+        else if (diffInDays < 2 && !order.status.equals("Paid")) {
             // Within 2 days - Yellow/Orange warning background
             backgroundColor = Color.parseColor("#E9E976")
         }

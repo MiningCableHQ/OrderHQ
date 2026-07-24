@@ -10,7 +10,9 @@ interface OrderDetailContract {
             dateDeliver: String,
             amount: Double,
             status: String,
-            note: String
+            note: String,
+            contactNumber: String,
+            deliveryAddress: String
         )
         fun showStatusUpdated(message: String)
         fun navigateToEditOrder(
@@ -21,7 +23,9 @@ interface OrderDetailContract {
             dateDeliver: String,
             amount: Double,
             status: String,
-            note: String
+            note: String,
+            contactNumber: String,
+            deliveryAddress: String
         )
         fun close()
     }
@@ -35,7 +39,9 @@ interface OrderDetailContract {
             dateDeliver: String,
             amount: Double,
             status: String,
-            note: String
+            note: String,
+            contactNumber: String,
+            deliveryAddress: String
         )
         fun onAcceptClicked()
         fun onDeliverClicked()

@@ -25,12 +25,12 @@
             android:textStyle="bold"/>
 
         <ImageButton
-            android:id="@+id/btnNotification"
+            android:id="@+id/btnHistory"
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:scaleType="fitCenter"
             android:background="@android:color/transparent"
-            android:src="@drawable/ic_notification"
+            android:src="@drawable/ic_history"
             android:tint="#3EE594"/>
     </LinearLayout>
 
