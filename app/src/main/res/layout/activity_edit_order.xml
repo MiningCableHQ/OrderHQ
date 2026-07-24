@@ -59,6 +59,7 @@
             <EditText android:id="@+id/etContactNumber"
                 android:layout_width="match_parent" android:layout_height="45dp"
                 android:hint="Contact Number" android:textColorHint="#80A0A0A0"
+                android:inputType="phone"
                 android:background="@drawable/edittext_outline"
                 android:paddingStart="16dp" android:paddingEnd="16dp"
                 android:layout_marginBottom="14dp"/>

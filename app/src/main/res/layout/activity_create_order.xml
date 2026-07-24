@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -11,11 +12,24 @@
         android:background="@color/colorSurface"
         android:paddingTop="30dp"
         android:paddingLeft="20dp"
+        android:paddingRight="20dp"
         android:orientation="horizontal"
         android:gravity="center_vertical">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:scaleType="fitCenter"
+            android:background="@android:color/transparent"
+            app:tint="#3EE594"
+            android:src="@drawable/back"
+            android:contentDescription="Back" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
             android:text="Create Order"
             android:textColor="#3EE594"
             android:textSize="28sp"
@@ -52,6 +66,7 @@
             <EditText android:id="@+id/etContactNumber"
                 android:layout_width="match_parent" android:layout_height="45dp"
                 android:hint="Contact Number" android:textColorHint="#80A0A0A0"
+                android:inputType="phone"
                 android:background="@drawable/edittext_outline"
                 android:paddingStart="16dp" android:paddingEnd="16dp"
                 android:layout_marginBottom="14dp" />

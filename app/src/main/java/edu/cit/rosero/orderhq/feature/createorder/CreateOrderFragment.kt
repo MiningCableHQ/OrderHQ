@@ -1,71 +1,81 @@
-package edu.cit.rosero.orderhq
+package edu.cit.rosero.orderhq.feature.createorder
 
-import android.app.DatePickerDialog
+import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
+import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.floatingactionbutton.FloatingActionButton
+import edu.cit.rosero.orderhq.R
 import edu.cit.rosero.orderhq.app.OrderHQApp
-import edu.cit.rosero.orderhq.app.showToast
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Locale
+import edu.cit.rosero.orderhq.core.model.Product
+import edu.cit.rosero.orderhq.feature.catalog.ProductAdapter
 
-class CreateOrderFragment : Fragment(), CreateOrderContract.View {
+class CreateOrderFragment : Fragment(), SelectCatalogContract.View {
 
-    private lateinit var presenter: CreateOrderPresenter
-
-    private lateinit var etOrderName: EditText
-    private lateinit var etClientName: EditText
-    private lateinit var etDateOrdered: EditText
-    private lateinit var etDateDeliver: EditText
-    private lateinit var etAmount: EditText
-    private lateinit var etContactNumber: EditText
-    private lateinit var etDeliveryAddress: EditText
-    private lateinit var etNote: EditText
+    private lateinit var presenter: SelectCatalogPresenter
+    private lateinit var rvCatalog: RecyclerView
+    private lateinit var tvEmptyCatalog: TextView
+    private lateinit var etSearchCatalog: EditText
+    private lateinit var btnSearchCatalog: ImageButton
+    private lateinit var fabCustomOrder: FloatingActionButton
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
-    ): View? = inflater.inflate(R.layout.fragment_create_order, container, false)
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
+    ): View? {
+        return inflater.inflate(R.layout.fragment_select_catalog, container, false)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        etOrderName   = view.findViewById(R.id.etOrderName)
-        etClientName  = view.findViewById(R.id.etClientName)
-        etDateOrdered = view.findViewById(R.id.etDateOrdered)
-        etDateDeliver = view.findViewById(R.id.etDateDeliver)
-        etAmount      = view.findViewById(R.id.etAmount)
-        etContactNumber = view.findViewById(R.id.etContactNumber)
-        etDeliveryAddress = view.findViewById(R.id.etDeliveryAddress)
-        etNote        = view.findViewById(R.id.etNote)
+        rvCatalog = view.findViewById(R.id.rvCatalog)
+        tvEmptyCatalog = view.findViewById(R.id.tvEmptyCatalog)
+        etSearchCatalog = view.findViewById(R.id.etSearchCatalog)
+        btnSearchCatalog = view.findViewById(R.id.btnSearchCatalog)
+        fabCustomOrder = view.findViewById(R.id.fabCustomOrder)
 
-        presenter = CreateOrderPresenter(
+        rvCatalog.layoutManager = GridLayoutManager(requireContext(), 2)
+
+        etSearchCatalog.addTextChangedListener(
+            object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    presenter.onSearch(s.toString().trim())
+                }
+                override fun afterTextChanged(s: Editable?) {}
+            }
+        )
+
+        btnSearchCatalog.setOnClickListener {
+            presenter.onSearch(etSearchCatalog.text.toString().trim())
+        }
+
+        fabCustomOrder.setOnClickListener {
+            presenter.onCustomOrderClicked()
+        }
+
+        presenter = SelectCatalogPresenter(
             OrderHQApp.instance.database,
             OrderHQApp.instance.preferencesManager
         )
         presenter.attachView(this)
+        presenter.loadCatalog()
+    }
 
-        etDateOrdered.setOnClickListener { showDatePicker(etDateOrdered) }
-        etDateDeliver.setOnClickListener { showDatePicker(etDateDeliver) }
-
-        view.findViewById<Button>(R.id.btnClear).setOnClickListener { clearForm() }
-
-        view.findViewById<Button>(R.id.btnSave).setOnClickListener {
-            presenter.saveOrder(
-                etClientName.text.toString().trim(),
-                etContactNumber.text.toString().trim(),
-                etDeliveryAddress.text.toString().trim(),
-                etOrderName.text.toString().trim(),
-                etAmount.text.toString().trim(),
-                etDateOrdered.text.toString().trim(),
-                etDateDeliver.text.toString().trim(),
-                etNote.text.toString().trim()
-            )
-        }
+    override fun onResume() {
+        super.onResume()
+        presenter.loadCatalog()
     }
 
     override fun onDestroyView() {
@@ -73,31 +83,27 @@ class CreateOrderFragment : Fragment(), CreateOrderContract.View {
         presenter.detachView()
     }
 
-    // ── CreateOrderContract.View ─────────────────────────────────────────────
+    // ── SelectCatalogContract.View ───────────────────────────────────────────
 
-    override fun showValidationError(message: String) { showToast(message) }
-    override fun showSaveSuccess()  { showToast("Order saved!") }
-    override fun showSaveFailure()  { showToast("Failed to save order") }
-
-    override fun clearForm() {
-        etOrderName.text.clear()
-        etClientName.text.clear()
-        etDateOrdered.text.clear()
-        etDateDeliver.text.clear()
-        etAmount.text.clear()
-        etNote.text.clear()
-        etContactNumber.text.clear()
-        etDeliveryAddress.text.clear()
+    override fun showCatalog(products: List<Product>) {
+        if (products.isEmpty()) {
+            tvEmptyCatalog.visibility = View.VISIBLE
+            rvCatalog.adapter = ProductAdapter(emptyList()) {}
+        } else {
+            tvEmptyCatalog.visibility = View.GONE
+            rvCatalog.adapter = ProductAdapter(products) { product ->
+                presenter.onProductSelected(product)
+            }
+        }
     }
 
-    // ── Helpers ──────────────────────────────────────────────────────────────
-
-    private fun showDatePicker(field: EditText) {
-        val cal = Calendar.getInstance()
-        val fmt = OrderHQApp.instance.preferencesManager.getDateFormat()
-        DatePickerDialog(requireContext(), { _, y, m, d ->
-            val selected = Calendar.getInstance().apply { set(y, m, d) }
-            field.setText(SimpleDateFormat(fmt, Locale.getDefault()).format(selected.time))
-        }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
+    override fun openOrderForm(product: Product?) {
+        val intent = Intent(requireContext(), CreateOrderActivity::class.java).apply {
+            if (product != null) {
+                putExtra("PRODUCT_NAME",   product.name)
+                putExtra("PRODUCT_AMOUNT", product.price)
+            }
+        }
+        startActivity(intent)
     }
 }

@@ -22,6 +22,10 @@
         <activity android:name=".feature.orderdetail.EditOrderActivity"/>
         <activity android:name=".feature.settings.SettingsActivity"/>
         <activity android:name=".feature.profile.EditProfileActivity"/>
+        <activity android:name=".feature.history.HistoryActivity" />
+        <activity android:name=".feature.catalog.CreateCatalogActivity" />
+        <activity android:name=".feature.catalog.EditCatalogActivity" />
+        <activity android:name=".feature.createorder.CreateOrderActivity" />
 
         <activity
             android:name=".feature.auth.MainActivity"

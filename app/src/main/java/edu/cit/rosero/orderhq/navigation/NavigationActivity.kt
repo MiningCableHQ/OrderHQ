@@ -3,12 +3,12 @@ package edu.cit.rosero.orderhq.navigation
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import edu.cit.rosero.orderhq.CreateOrderFragment
 import edu.cit.rosero.orderhq.HomeFragment
 import edu.cit.rosero.orderhq.ProfileFragment
 import edu.cit.rosero.orderhq.R
 import edu.cit.rosero.orderhq.databinding.ActivityNavigationBinding
-import edu.cit.rosero.orderhq.feature.history.HistoryFragment
+import edu.cit.rosero.orderhq.feature.catalog.CatalogFragment
+import edu.cit.rosero.orderhq.feature.createorder.CreateOrderFragment
 import edu.cit.rosero.orderhq.feature.orders.OrdersFragment
 
 class NavigationActivity : AppCompatActivity() {
@@ -40,7 +40,7 @@ class NavigationActivity : AppCompatActivity() {
                 R.id.home -> { replaceFragment(HomeFragment()); true }
                 R.id.orders -> { replaceFragment(OrdersFragment()); true }
                 R.id.createOrder -> { replaceFragment(CreateOrderFragment()); true }
-                R.id.history -> { replaceFragment(HistoryFragment()); true }
+                R.id.catalog -> { replaceFragment(CatalogFragment()); true }
                 R.id.profile -> { replaceFragment(ProfileFragment()); true }
                 else -> false
             }

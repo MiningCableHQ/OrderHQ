@@ -28,7 +28,7 @@
         public static final String COL_7 = "PASSWORD";
 
         public DatabaseHelper(@Nullable Context context) {
-            super(context, DATABASE_NAME, null, 3);
+            super(context, DATABASE_NAME, null, 4);
         }
 
         @Override
@@ -45,6 +45,11 @@
                     "DATE_ORDERED TEXT, DATE_TO_DELIVER TEXT, " +
                     "AMOUNT REAL, NOTE TEXT, STATUS TEXT, " +
                     "CONTACT_NUMBER TEXT, DELIVERY_ADDRESS TEXT, " +
+                    "USER_ID INTEGER DEFAULT 0)");
+
+            db.execSQL("CREATE TABLE products_table (" +
+                    "PRODUCT_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "NAME TEXT, AMOUNT REAL, IMAGE TEXT, " +
                     "USER_ID INTEGER DEFAULT 0)");
         }
 
@@ -63,6 +68,12 @@
                     e.printStackTrace();
                     // Columns might already exist, ignore error
                 }
+            }
+            if (oldVersion < 4) {
+                db.execSQL("CREATE TABLE products_table (" +
+                        "PRODUCT_ID INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                        "NAME TEXT, AMOUNT REAL, IMAGE TEXT, " +
+                        "USER_ID INTEGER DEFAULT 0)");
             }
         }
 
@@ -289,6 +300,69 @@
         }
 
         // -------------------------------------------------------------------------
+        // PRODUCTS
+        // -------------------------------------------------------------------------
+
+        public boolean insertProduct(int userId, String name, double amount, String image) {
+            SQLiteDatabase db = this.getWritableDatabase();
+            ContentValues cv = new ContentValues();
+            cv.put("USER_ID", userId);
+            cv.put("NAME",    name);
+            cv.put("AMOUNT",  amount);
+            cv.put("IMAGE",   image);
+            long result = db.insert("products_table", null, cv);
+            return result != -1;
+        }
+
+        public List<edu.cit.rosero.orderhq.core.model.Product> getAllProducts(int userId) {
+            SQLiteDatabase db = this.getReadableDatabase();
+            List<edu.cit.rosero.orderhq.core.model.Product> products = new ArrayList<>();
+            Cursor cursor = db.rawQuery(
+                    "SELECT * FROM products_table WHERE USER_ID = ? ORDER BY PRODUCT_ID DESC",
+                    new String[]{String.valueOf(userId)}
+            );
+            if (cursor.moveToFirst()) {
+                do {
+                    products.add(cursorToProduct(cursor));
+                } while (cursor.moveToNext());
+            }
+            cursor.close();
+            return products;
+        }
+
+        public List<edu.cit.rosero.orderhq.core.model.Product> searchProducts(int userId, String query) {
+            SQLiteDatabase db = this.getReadableDatabase();
+            List<edu.cit.rosero.orderhq.core.model.Product> products = new ArrayList<>();
+            Cursor cursor = db.rawQuery(
+                    "SELECT * FROM products_table WHERE USER_ID = ? AND NAME LIKE ? ORDER BY PRODUCT_ID DESC",
+                    new String[]{String.valueOf(userId), "%" + query + "%"}
+            );
+            if (cursor.moveToFirst()) {
+                do {
+                    products.add(cursorToProduct(cursor));
+                } while (cursor.moveToNext());
+            }
+            cursor.close();
+            return products;
+        }
+
+        public boolean updateProduct(int productId, String name, double amount, String image) {
+            SQLiteDatabase db = this.getWritableDatabase();
+            ContentValues cv = new ContentValues();
+            cv.put("NAME",   name);
+            cv.put("AMOUNT", amount);
+            cv.put("IMAGE",  image);
+            int rows = db.update("products_table", cv, "PRODUCT_ID = ?", new String[]{String.valueOf(productId)});
+            return rows > 0;
+        }
+
+        public boolean deleteProduct(int productId) {
+            SQLiteDatabase db = this.getWritableDatabase();
+            int rows = db.delete("products_table", "PRODUCT_ID = ?", new String[]{String.valueOf(productId)});
+            return rows > 0;
+        }
+
+        // -------------------------------------------------------------------------
         // Private helpers
         // -------------------------------------------------------------------------
 
@@ -316,6 +390,15 @@
                     cursor.getString(cursor.getColumnIndexOrThrow("DATE_TO_DELIVER")),
                     cursor.getString(cursor.getColumnIndexOrThrow("NOTE")),
                     cursor.getString(cursor.getColumnIndexOrThrow("STATUS"))
+            );
+        }
+
+        private edu.cit.rosero.orderhq.core.model.Product cursorToProduct(Cursor cursor) {
+            return new edu.cit.rosero.orderhq.core.model.Product(
+                    String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("PRODUCT_ID"))),
+                    cursor.getString(cursor.getColumnIndexOrThrow("NAME")),
+                    cursor.getDouble(cursor.getColumnIndexOrThrow("AMOUNT")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("IMAGE"))
             );
         }
     }

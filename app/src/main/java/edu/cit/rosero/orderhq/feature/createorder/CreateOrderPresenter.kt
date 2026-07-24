@@ -1,4 +1,4 @@
-package edu.cit.rosero.orderhq
+package edu.cit.rosero.orderhq.feature.createorder
 
 import edu.cit.rosero.orderhq.core.data.DatabaseHelper
 import edu.cit.rosero.orderhq.core.preferences.PreferencesManager
@@ -10,7 +10,7 @@ class CreateOrderPresenter(
 
     private var view: CreateOrderContract.View? = null
 
-    fun attachView(view: CreateOrderContract.View) {
+    override fun attachView(view: CreateOrderContract.View) {
         this.view = view
     }
 
@@ -38,7 +38,6 @@ class CreateOrderPresenter(
 
         if (success) {
             view?.showSaveSuccess()
-            view?.clearForm()
         } else {
             view?.showSaveFailure()
         }

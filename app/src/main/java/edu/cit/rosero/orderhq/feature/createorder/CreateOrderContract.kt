@@ -1,4 +1,4 @@
-package edu.cit.rosero.orderhq
+package edu.cit.rosero.orderhq.feature.createorder
 
 interface CreateOrderContract {
 
@@ -10,6 +10,7 @@ interface CreateOrderContract {
     }
 
     interface Presenter {
+        fun attachView(view: View)
         fun saveOrder(
             clientName: String,
             contactNumber: String,
